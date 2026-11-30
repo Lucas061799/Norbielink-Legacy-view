@@ -276,7 +276,7 @@
   }
   .info-tip:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
 
-  /* Claims-made slide-in panel (opened by the Riveter "i") */
+  /* Claims-made slide-in panel (opened by the Rivetr "i") */
   .drawer-backdrop {
     position: fixed; inset: 0; z-index: 1100; background: rgba(20, 20, 40, 0.35);
     opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s;
@@ -322,7 +322,7 @@
     font: 600 10.5px 'Montserrat', sans-serif; letter-spacing: 1px; cursor: not-allowed;
   }
 
-  /* Riveter acknowledgement popup */
+  /* Rivetr acknowledgement popup */
   .agree-backdrop {
     position: fixed; inset: 0; z-index: 1000; background: rgba(20, 20, 40, 0.45);
     display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -351,6 +351,52 @@
   }
   .agree-close:hover { color: #26265a; }
   .agree-close:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+
+  /* Claims-Made Coverage 101 guide popup */
+  .learn-backdrop {
+    position: fixed; inset: 0; z-index: 1200; background: rgba(20, 20, 40, 0.45);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .learn-backdrop[hidden] { display: none; }
+  .learn-modal {
+    width: 760px; max-width: 100%; max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+    background: #ffffff; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden;
+  }
+  .learn-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px;
+    border-bottom: 1px solid #e6e8ec; background: #f7f8fa;
+  }
+  .learn-action { font-size: 12px; padding: 8px 14px; text-decoration: none; display: inline-block; }
+  .learn-close {
+    margin-left: auto; border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1;
+    color: #8a8f9c; padding: 4px;
+  }
+  .learn-close:hover { color: #26265a; }
+  .learn-close:focus-visible, .learn-action:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+  .learn-doc { overflow-y: auto; padding: 26px 32px 30px; font-size: 13.5px; line-height: 1.6; color: #2b2b3a; }
+  .learn-doc h1 { margin: 0; font-size: 24px; font-weight: 600; color: #26265a; }
+  .learn-doc .learn-date { margin: 4px 0 16px; font-size: 12px; color: #8a8f9c; }
+  .learn-doc h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: #26265a; }
+  .learn-doc p { margin: 0 0 12px; }
+  .learn-doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .learn-table-wrap { overflow-x: auto; }
+  .learn-doc table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
+  .learn-doc th, .learn-doc td { border: 1px solid #dfe2e7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .learn-doc thead th { background: #eef6ea; color: #3f5a46; font-weight: 600; }
+  .learn-doc tbody th { width: 22%; font-weight: 600; background: #fafafa; }
+  .learn-doc .learn-footer { margin-top: 20px; font-weight: 600; color: #26265a; }
+
+  /* Print just the guide */
+  @media print {
+    body.print-learn { display: block !important; zoom: 1 !important; padding: 0 !important; min-height: 0 !important; background: #ffffff; }
+    body.print-learn > :not(#learnModal) { display: none !important; }
+    body.print-learn .learn-backdrop { position: static; display: block; background: none; padding: 0; }
+    body.print-learn .learn-modal { width: auto; max-height: none; box-shadow: none; border-radius: 0; overflow: visible; display: block; }
+    body.print-learn .learn-toolbar { display: none; }
+    body.print-learn .learn-doc { overflow: visible; padding: 0; }
+    body.print-learn .learn-doc tr { break-inside: avoid; }
+    body.print-learn .learn-doc h2 { break-after: avoid; }
+  }
 
   /* Thank you */
   .thanks { max-width: 720px; padding-top: 20px; }
@@ -469,7 +515,7 @@
           <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
           <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
           <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
-          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Riveter<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Riveter's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -511,7 +557,7 @@
           <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
           <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
           <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
-          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Riveter<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Riveter's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -545,7 +591,7 @@
           <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
           <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
           <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
-          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Riveter<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Riveter's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -616,7 +662,7 @@
         <div class="group-cards">
       <!-- Placeholder carrier: replace name, price and features when available -->
       <section class="card" data-carrier="riveter">
-        <div class="card-logo"><span class="wordmark placeholder">Riveter<small>Claims-Made</small></span></div>
+        <div class="card-logo"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span></div>
         <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
         <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
         <div class="market">Non-Admitted Claims-Made</div>
@@ -648,23 +694,22 @@
     </div>
     </section>
 
-    <!-- Claims-made slide-in panel (opened by the Riveter "i" in Quote in Progress) -->
+    <!-- Claims-made slide-in panel (opened by the Rivetr "i" in Quote in Progress) -->
     <div class="drawer-backdrop" data-close-drawer></div>
     <aside class="drawer" id="cmDrawer" role="complementary" aria-labelledby="cmDrawerTitle">
       <button type="button" class="drawer-close" aria-label="Close" data-close-drawer>×</button>
-      <span class="wordmark placeholder">Riveter<small>Claims-Made</small></span>
+      <span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span>
       <h2 id="cmDrawerTitle">Claims-Made policy, not Occurrence</h2>
       <p>This policy covers claims first made against your insured while the policy is active (and only for incidents after the retroactive date). It does not cover claims made after the policy ends unless an Extended Reporting Period is purchased.</p>
       <p class="compare-note">Not a like-for-like comparison with the Occurrence quotes.</p>
-      <!-- Placeholder link: point at the real claims-made explainer when it exists -->
-      <a class="learn-more" href="#" data-learn-more>Learn more</a>
+      <a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a>
     </aside>
 
-    <!-- Riveter acknowledgement popup (opened by Riveter's SELECT) -->
+    <!-- Rivetr acknowledgement popup (opened by Rivetr's SELECT) -->
     <div class="agree-backdrop" id="agreeModal" hidden>
       <div class="agree-modal" role="dialog" aria-modal="true" aria-labelledby="agreeTitle">
         <button type="button" class="agree-close" aria-label="Close" data-close>×</button>
-        <span class="wordmark placeholder">Riveter<small>Claims-Made</small></span>
+        <span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span>
         <h2 id="agreeTitle">Before you continue</h2>
         <div class="agree-body">
           <p>This quote is for a <strong>claims-made</strong> General Liability policy, not occurrence. Coverage applies only if a claim is first made against the insured and reported while the policy is in force, for injury or damage that occurs after the retroactive date shown on the quote.</p>
@@ -691,6 +736,70 @@
     </section>
   </main>
 
+  <!-- Claims-Made Coverage 101 guide (opened by "Learn more" in the claims-made panel) -->
+  <div class="learn-backdrop" id="learnModal" hidden>
+    <div class="learn-modal" role="dialog" aria-modal="true" aria-labelledby="learnTitle">
+      <div class="learn-toolbar">
+        <button type="button" class="btn btn-next learn-action" id="learnPrint">Print</button>
+        <button type="button" class="learn-close" aria-label="Close" data-close-learn>×</button>
+      </div>
+      <article class="learn-doc">
+        <h1 id="learnTitle">Claims-Made Coverage 101</h1>
+        <p class="learn-date">Nov 23, 2026</p>
+        <p><strong>Occurrence coverage responds to when the damage happens. Claims-made coverage responds to when the claim is made.</strong> That one difference changes how long your client's protection lasts, so claims-made is not the same product as the occurrence policy (CG 00 01) most contractors are used to.</p>
+
+        <h2>Four terms to know</h2>
+        <ul>
+          <li><strong>Claims-Made:</strong> Coverage applies only if a claim is first made against the insured and reported while the policy is in force, for injury or damage that occurs after the retroactive date.</li>
+          <li><strong>Retroactive (Retro) Date:</strong> The earliest date that injury or damage can occur and still be covered. It is printed on the declarations. Anything before it is not covered.</li>
+          <li><strong>Extended Reporting Period (ERP):</strong> A window after the policy ends to report claims from incidents that happened during the policy period. Availability, length and cost are set by the carrier and shown on the quote.</li>
+          <li><strong>Tail Coverage:</strong> The common name for an ERP the insured buys to stay protected after the policy ends, such as when a business closes, sells or switches carriers.</li>
+        </ul>
+
+        <h2>What's different for your client</h2>
+        <ul>
+          <li><strong>The claim has to arrive while coverage is active.</strong> Damage that happened during the policy is not enough on its own.</li>
+          <li><strong>The retro date limits how far back coverage reaches.</strong> A new claims-made policy's retro date is often its inception date, so earlier work may not be covered. Check the date on the quote.</li>
+          <li><strong>Renewing with the same carrier keeps the original retro date.</strong> Coverage stays continuous as long as the policy is renewed without a lapse.</li>
+          <li><strong>Cancelling, non-renewing or lapsing ends the ability to report new claims,</strong> unless an ERP or tail is in place.</li>
+          <li><strong>Switching carriers can create a gap.</strong> The new carrier must honor the retro date, or the insured needs a tail.</li>
+          <li><strong>Contracts may require occurrence.</strong> Many GCs, owners and lenders do. Check before quoting.</li>
+          <li><strong>Price is not like-for-like.</strong> Claims-made premium often starts lower and steps up over time.</li>
+          <li><strong>Report incidents right away,</strong> even when no claim has been made.</li>
+        </ul>
+
+        <h2>Occurrence vs. Claims-Made</h2>
+        <div class="learn-table-wrap">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col">Occurrence (CG 00 01)</th><th scope="col">Claims-Made (CG 00 02)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What triggers coverage</th><td>Injury or damage occurs during the policy period</td><td>Claim is first made and reported during the policy period, for damage after the retro date</td></tr>
+              <tr><th scope="row">Claim filed years later</th><td>Covered if the damage occurred during the policy period, even if the policy has ended</td><td>Covered only if a qualifying policy or ERP is in force when the claim is made</td></tr>
+              <tr><th scope="row">Retro date</th><td>Not applicable</td><td>Printed on the declarations; earlier incidents are not covered</td></tr>
+              <tr><th scope="row">When the policy ends</th><td>Past coverage stays in place</td><td>Reporting stops unless the insured renews or buys an ERP or tail</td></tr>
+              <tr><th scope="row">Renewing with the same carrier</th><td>New policy period, past years still protected</td><td>Keeps the original retro date, so coverage stays continuous</td></tr>
+              <tr><th scope="row">Switching carriers</th><td>Past years stay protected</td><td>Gap unless the new carrier honors the retro date or a tail is bought</td></tr>
+              <tr><th scope="row">Contract and lender fit</th><td>Generally accepted</td><td>May not satisfy occurrence requirements</td></tr>
+              <tr><th scope="row">Pricing pattern</th><td>Generally level</td><td>Often lower at first, stepping up over time</td></tr>
+              <tr><th scope="row">Best fit</th><td>Insureds who need long-term completed-ops protection or must meet contract requirements</td><td>Stable, long-term insureds who plan to stay with the carrier</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Before you bind</h2>
+        <ul>
+          <li>Explain in writing that this is claims-made, not occurrence.</li>
+          <li>Check contracts and certificate requirements for an occurrence-form requirement.</li>
+          <li>Confirm the retro date on the quote and keep it in your file.</li>
+          <li>Diary the renewal and keep coverage continuous.</li>
+          <li>Tell your client to report every incident right away.</li>
+          <li>Discuss a tail if the client may close, sell or switch carriers.</li>
+        </ul>
+        <p class="learn-footer">Questions? Contact your BTIS underwriter.</p>
+      </article>
+    </div>
+  </div>
+
   <script>
     function selectCard(card) {
       document.querySelectorAll('.card').forEach((c) => c.classList.remove('selected'));
@@ -700,7 +809,7 @@
     document.querySelectorAll('.select-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const card = btn.closest('.card');
-        // Riveter (claims-made) asks the agent to acknowledge terms before continuing
+        // Rivetr (claims-made) asks the agent to acknowledge terms before continuing
         if (card.dataset.carrier === 'riveter') openAgree(card, btn);
         else selectCard(card);
       });
@@ -723,10 +832,34 @@
     }
     document.querySelectorAll('[data-open-drawer]').forEach((b) => b.addEventListener('click', () => openDrawer(b)));
     document.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', closeDrawer));
-    drawer.querySelector('[data-learn-more]').addEventListener('click', (e) => e.preventDefault());
+    // "Learn more" opens the Claims-Made Coverage 101 guide in a popup
+    const learnModal = document.getElementById('learnModal');
+    let learnOpener = null;
+    function openLearn(opener) {
+      learnOpener = opener;
+      learnModal.hidden = false;
+      learnModal.querySelector('.learn-close').focus();
+    }
+    function closeLearn() {
+      learnModal.hidden = true;
+      if (learnOpener) learnOpener.focus();
+    }
+    drawer.querySelector('[data-learn-more]').addEventListener('click', (e) => { e.preventDefault(); openLearn(e.currentTarget); });
+    learnModal.querySelectorAll('[data-close-learn]').forEach((el) => el.addEventListener('click', closeLearn));
+    learnModal.addEventListener('click', (e) => { if (e.target === learnModal) closeLearn(); });
+    // Esc closes the guide first, leaving the slide-in panel open underneath
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !learnModal.hidden) { e.stopImmediatePropagation(); closeLearn(); }
+    }, true);
+    // Print only the guide
+    document.getElementById('learnPrint').addEventListener('click', () => {
+      document.body.classList.add('print-learn');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-learn'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
 
-    // Riveter acknowledgement popup
+    // Rivetr acknowledgement popup
     const agreeModal = document.getElementById('agreeModal');
     const agreeBox = document.getElementById('agreeBox');
     const agreeContinue = document.getElementById('agreeContinue');
