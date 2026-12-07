@@ -269,6 +269,8 @@
   .quote-line .wordmark.veta { letter-spacing: 5px; }
   .quote-line .wordmark.placeholder { font-size: 14px; padding: 5px 8px; }
   .quote-line .wordmark.placeholder small { font-size: 7px; }
+  /* Light divider above the Rivetr line in Quote in Progress */
+  .quote-line.rivetr-line { border-top: 1px solid #e6e8ec; padding-top: 22px; }
   .carrier-with-tip { display: inline-flex; align-items: center; gap: 8px; position: relative; }
   .info-tip {
     width: 18px; height: 18px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
@@ -512,10 +514,10 @@
             <h2>Quote in<br>Progress…</h2>
             <img class="toolbox" src="logos/toolbox.png" alt="" width="96" height="88">
           </div>
+          <div class="quote-line rivetr-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
           <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
           <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
-          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -554,10 +556,10 @@
             <h2>Quote in<br>Progress…</h2>
             <img class="toolbox" src="logos/toolbox.png" alt="" width="96" height="88">
           </div>
+          <div class="quote-line rivetr-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
           <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
           <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
-          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -588,10 +590,10 @@
             <h2>Quote in<br>Progress…</h2>
             <img class="toolbox" src="logos/toolbox.png" alt="" width="96" height="88">
           </div>
+          <div class="quote-line rivetr-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
           <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
           <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
-          <div class="quote-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -601,6 +603,33 @@
     <section class="screen padded" data-screen="quote" data-stage="price" data-progress="100" hidden>
     <div class="quote-wrap">
     <div class="quotes">
+      <div class="card-group claims">
+        <div class="group-label">Claims-Made</div>
+        <div class="group-cards">
+      <!-- Placeholder carrier: replace name, price and features when available -->
+      <section class="card" data-carrier="riveter">
+        <div class="card-logo"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span></div>
+        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
+        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
+        <div class="market">Non-Admitted Claims-Made</div>
+        <div class="price-row"><div><div class="price">$799</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
+        <hr>
+        <ul class="features">
+          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
+          <li>Limits up to $1M/$2M/$2M</li>
+          <li>Blanket AI (Waiver Incl.)</li>
+          <li class="no">Remove Class Limitation</li>
+          <li class="no">Faulty Workmanship</li>
+          <li><span>CG 2037 Allow New Res. <span class="limit-note">(with limits)</span></span></li>
+        </ul>
+        <div class="policy-note">
+          <strong>Claims-Made policy (not Occurrence)</strong>
+          Covers claims first made and reported while the policy is active, for injury or damage occurring after the retroactive date. No coverage for claims made after the policy ends unless an Extended Reporting Period is purchased.
+        </div>
+      </section>
+        </div>
+      </div>
+
       <div class="card-group occurrence">
         <div class="group-label">Occurrence</div>
         <div class="group-cards">
@@ -653,33 +682,6 @@
           <li>Faulty Workmanship</li>
           <li>CG 2037 Allow New Res</li>
         </ul>
-      </section>
-        </div>
-      </div>
-
-      <div class="card-group claims">
-        <div class="group-label">Claims-Made</div>
-        <div class="group-cards">
-      <!-- Placeholder carrier: replace name, price and features when available -->
-      <section class="card" data-carrier="riveter">
-        <div class="card-logo"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span></div>
-        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
-        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
-        <div class="market">Non-Admitted Claims-Made</div>
-        <div class="price-row"><div><div class="price">$799</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
-        <hr>
-        <ul class="features">
-          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
-          <li>Limits up to $1M/$2M/$2M</li>
-          <li>Blanket AI (Waiver Incl.)</li>
-          <li class="no">Remove Class Limitation</li>
-          <li class="no">Faulty Workmanship</li>
-          <li><span>CG 2037 Allow New Res. <span class="limit-note">(with limits)</span></span></li>
-        </ul>
-        <div class="policy-note">
-          <strong>Claims-Made policy (not Occurrence)</strong>
-          Covers claims first made and reported while the policy is active, for injury or damage occurring after the retroactive date. No coverage for claims made after the policy ends unless an Extended Reporting Period is purchased.
-        </div>
       </section>
         </div>
       </div>
