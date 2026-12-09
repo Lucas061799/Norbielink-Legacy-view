@@ -236,7 +236,7 @@
   .quote-line .wordmark { font-size: 17px; }
   .quote-line .wordmark.veta { letter-spacing: 5px; }
   /* group boxes: outlined in their colour, title bar across the very top (like the price page groups) */
-  .qp-group { display: grid; gap: 12px; padding-top: 0; border: 2px solid; overflow: hidden; }
+  .qp-group { display: grid; gap: 12px; padding-top: 0; border: 2px solid; border-right: 0; overflow: hidden; } /* open on the right, where the box meets the page edge */
   .qp-group.claims { border-color: #8a8f9c; }
   .qp-group.occurrence { border-color: #83caa9; } /* btis Marketplace teal */
   .qp-label {
@@ -396,6 +396,8 @@
     .flow-layout { grid-template-columns: minmax(0, 1fr); }
     .progress-panel { max-width: 420px; }
     .panel-head, .qp-group { border-radius: 6px; }
+    .qp-group.claims { border-right: 2px solid #8a8f9c; }
+    .qp-group.occurrence { border-right: 2px solid #83caa9; }
   }
   @media (max-width: 600px) {
     .row { flex-direction: column; }
@@ -685,7 +687,7 @@
       </div>
 
       <label class="compare">
-        <input type="checkbox" id="compare">
+        <input type="checkbox" id="compare" checked>
         <span class="tick">✔</span>
         Compare Carriers
       </label>
