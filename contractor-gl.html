@@ -44,15 +44,6 @@
   .side-links a { font-size: 13px; font-weight: 500; color: #ffffff; text-decoration: none; letter-spacing: 0.3px; }
   .side-links a:hover { text-decoration: underline; }
   .side-links a:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
-  .layout-options { list-style: none; padding: 0; margin: 10px 0 0 2px; display: none; gap: 6px; }
-  body.on-quote .layout-options { display: grid; }
-  .layout-options button {
-    border: 0; background: none; padding: 0; cursor: pointer;
-    font: 500 12px 'Montserrat', sans-serif; letter-spacing: 0.3px; color: #ffffff;
-  }
-  .layout-options button:hover { text-decoration: underline; }
-  .layout-options button[aria-pressed="true"] { color: #26265a; font-weight: 700; }
-  .layout-options button:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
   .back-link {
     position: absolute; top: 32px; left: 36px;
     font-size: 12px; font-weight: 600; color: #3f5a46; text-decoration: none;
@@ -92,26 +83,6 @@
   .card-group.occurrence .group-label { background: transparent; color: #3f5a46; }
   .card-group.claims { background: linear-gradient(180deg, #d6d9de 0%, #bfc3ca 55%, #a7acb6 100%); background-origin: border-box; }
   .card-group.claims .group-label { background: transparent; color: #4a4f5a; }
-  /* Plain layout (Option 01, the default): group headings only, no shaded boxes */
-  body.plain-groups .card-group { background: none; border-color: transparent; padding: 0; }
-  body.plain-groups .quotes { column-gap: 24px; }
-  body.plain-groups .card-group .group-label {
-    margin: 0; border-radius: 0; background: transparent; color: #3f5a46;
-    border-bottom: 3px solid #7cc49a;
-  }
-  body.plain-groups .card-group.claims .group-label { color: #4a4f5a; border-bottom-color: #b3b7c0; }
-  /* Mixed layout (Option 03, ?layout=mixed): Occurrence outlined in the sidebar gradient, light grey box around Claims-Made */
-  body.mixed-groups .card-group.occurrence {
-    /* page colour inside, sidebar gradient showing through the transparent border as the outline */
-    border-color: transparent;
-    background: linear-gradient(#fafafa, #fafafa) padding-box,
-                linear-gradient(180deg, #bcd9a0 0%, #a6d1a6 55%, #8fcdb4 100%) border-box;
-  }
-  body.mixed-groups .card-group.occurrence .group-label {
-    /* top slice of the sidebar gradient, so the bar flows into the outline fading down the sides */
-    background: linear-gradient(180deg, #bcd9a0 0%, #b6d7a2 100%); color: #ffffff;
-  }
-  body.mixed-groups .card-group.claims { background: linear-gradient(180deg, #eef0f2 0%, #e3e5e9 55%, #d7dae0 100%); background-origin: border-box; }
   .group-cards { display: flex; gap: 14px; align-items: stretch; flex-wrap: wrap; justify-content: flex-start; flex: 1; }
   .group-label {
     height: 28px; display: flex; align-items: center; justify-content: center;
@@ -133,11 +104,7 @@
   .wordmark.best { font-weight: 400; }
   .wordmark.veta { font-weight: 400; letter-spacing: 8px; color: #3a3a4a; }
   .wordmark.brivado { font-weight: 700; font-style: italic; color: #2b2f8f; letter-spacing: 1px; transform: skewX(-8deg); }
-  .wordmark.placeholder {
-    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
-    font-weight: 600; color: #26265a; border: 2px dashed #d3d3de; padding: 10px 14px; border-radius: 6px; font-size: 22px;
-  }
-  .wordmark.placeholder small { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #9a9aac; }
+  .rivetr-logo { display: block; height: auto; max-width: 100%; }
 
   .field { position: relative; border: 2px solid #ececec; border-radius: 6px; margin-top: 18px; }
   .field label {
@@ -256,21 +223,29 @@
   .btn-next { background: linear-gradient(180deg, #a6dcb4, #86c99a); color: #ffffff; }
   .btn:focus-visible, .select-btn:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
 
-  /* Quote in Progress panel */
-  .progress-panel {
+  /* Quote in Progress panel: three boxes stacked (title, Claims-Made, Occurrence) */
+  .progress-panel { padding: 0 0 34px; display: grid; gap: 14px; }
+  .panel-head, .qp-group {
     background: #ffffff; border-radius: 6px 0 0 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    padding: 32px 40px 34px 52px; display: grid; gap: 22px;
+    padding: 20px 24px 22px 28px;
   }
-  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .panel-head .toolbox { width: 96px; height: auto; flex-shrink: 0; }
-  .panel-head h2 { margin: 0; font-size: 19px; font-weight: 500; color: #26265a; line-height: 1.35; }
+  .panel-head { display: grid; gap: 2px; }
+  .panel-product { margin: 0; font-size: 12px; font-weight: 600; color: #8a8f9c; }
+  .panel-head h2 { margin: 0; font-size: 20px; font-weight: 500; color: #26265a; line-height: 1.35; white-space: nowrap; }
   .quote-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .quote-line .wordmark { font-size: 17px; }
   .quote-line .wordmark.veta { letter-spacing: 5px; }
-  .quote-line .wordmark.placeholder { font-size: 14px; padding: 5px 8px; }
-  .quote-line .wordmark.placeholder small { font-size: 7px; }
-  /* Light divider above the Rivetr line in Quote in Progress */
-  .quote-line.rivetr-line { border-top: 1px solid #e6e8ec; padding-top: 22px; }
+  /* group boxes: outlined in their colour, title bar across the very top (like the price page groups) */
+  .qp-group { display: grid; gap: 12px; padding-top: 0; border: 2px solid; overflow: hidden; }
+  .qp-group.claims { border-color: #8a8f9c; }
+  .qp-group.occurrence { border-color: #83caa9; } /* btis Marketplace teal */
+  .qp-label {
+    margin: 0 -24px 4px -28px; padding: 4px 24px 4px 28px; text-align: center;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #ffffff;
+  }
+  .qp-group.claims .qp-label { background: #8a8f9c; }
+  .qp-group.occurrence .qp-label { background: #83caa9; }
+  .qp-rows { display: grid; gap: 18px; }
   .carrier-with-tip { display: inline-flex; align-items: center; gap: 8px; position: relative; }
   .info-tip {
     width: 18px; height: 18px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
@@ -306,7 +281,6 @@
   }
   .drawer-close:hover { color: #26265a; }
   .drawer-close:focus-visible, .drawer a:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
-  .drawer .wordmark.placeholder { font-size: 18px; padding: 7px 11px; }
   .drawer h2 { margin: 20px 0 14px; font-size: 19px; font-weight: 600; line-height: 1.35; color: #26265a; }
   .drawer p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: #3a3a4a; }
   .drawer .compare-note {
@@ -335,7 +309,6 @@
     background: #ffffff; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     padding: 28px 28px 24px;
   }
-  .agree-modal .wordmark.placeholder { font-size: 20px; padding: 8px 12px; }
   .agree-modal h2 { margin: 18px 0 10px; font-size: 20px; font-weight: 600; color: #26265a; }
   .agree-body {
     font-size: 13px; line-height: 1.6; color: #444; background: #f6f7f9; border: 1px solid #e6e8ec;
@@ -421,7 +394,8 @@
 
   @media (max-width: 1100px) {
     .flow-layout { grid-template-columns: minmax(0, 1fr); }
-    .progress-panel { border-radius: 6px; max-width: 420px; }
+    .progress-panel { max-width: 420px; }
+    .panel-head, .qp-group { border-radius: 6px; }
   }
   @media (max-width: 600px) {
     .row { flex-direction: column; }
@@ -462,13 +436,7 @@
     <ul class="steps">
       <li data-stage="applicant"><a href="#applicant">Applicant Information</a></li>
       <li data-stage="operations"><a href="#operations">Business Operations</a></li>
-      <li data-stage="price"><a href="#quote">Price Indication</a>
-        <ul class="layout-options" aria-label="Price layout options">
-          <li><button type="button" data-layout="plain">Option 01</button></li>
-          <li><button type="button" data-layout="shaded">Option 02</button></li>
-          <li><button type="button" data-layout="mixed">Option 03</button></li>
-        </ul>
-      </li>
+      <li data-stage="price"><a href="#quote">Price Indication</a></li>
     </ul>
     <hr class="side-divider">
     <ul class="side-links" aria-label="Jump to">
@@ -511,13 +479,23 @@
         </form>
         <aside class="progress-panel" aria-label="Quote in progress">
           <div class="panel-head">
-            <h2>Quote in<br>Progress…</h2>
-            <img class="toolbox" src="logos/toolbox.png" alt="" width="96" height="88">
+            <p class="panel-product">Contractor General Liability</p>
+            <h2>Quote in Progress…</h2>
           </div>
-          <div class="quote-line rivetr-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
-          <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
-          <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
-          <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+          <div class="qp-group claims">
+            <div class="qp-label">Claims-Made</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+            </div>
+          </div>
+          <div class="qp-group occurrence">
+            <div class="qp-label">Occurrence</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
+              <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
+              <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -553,13 +531,23 @@
         </form>
         <aside class="progress-panel" aria-label="Quote in progress">
           <div class="panel-head">
-            <h2>Quote in<br>Progress…</h2>
-            <img class="toolbox" src="logos/toolbox.png" alt="" width="96" height="88">
+            <p class="panel-product">Contractor General Liability</p>
+            <h2>Quote in Progress…</h2>
           </div>
-          <div class="quote-line rivetr-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
-          <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
-          <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
-          <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+          <div class="qp-group claims">
+            <div class="qp-label">Claims-Made</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+            </div>
+          </div>
+          <div class="qp-group occurrence">
+            <div class="qp-label">Occurrence</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
+              <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
+              <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -587,13 +575,23 @@
         </form>
         <aside class="progress-panel" aria-label="Quote in progress">
           <div class="panel-head">
-            <h2>Quote in<br>Progress…</h2>
-            <img class="toolbox" src="logos/toolbox.png" alt="" width="96" height="88">
+            <p class="panel-product">Contractor General Liability</p>
+            <h2>Quote in Progress…</h2>
           </div>
-          <div class="quote-line rivetr-line"><span class="carrier-with-tip"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
-          <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
-          <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
-          <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+          <div class="qp-group claims">
+            <div class="qp-label">Claims-Made</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+            </div>
+          </div>
+          <div class="qp-group occurrence">
+            <div class="qp-label">Occurrence</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
+              <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
+              <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
         </aside>
       </div>
@@ -608,7 +606,7 @@
         <div class="group-cards">
       <!-- Placeholder carrier: replace name, price and features when available -->
       <section class="card" data-carrier="riveter">
-        <div class="card-logo"><span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span></div>
+        <div class="card-logo"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="136" height="60"></div>
         <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
         <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
         <div class="market">Non-Admitted Claims-Made</div>
@@ -700,7 +698,7 @@
     <div class="drawer-backdrop" data-close-drawer></div>
     <aside class="drawer" id="cmDrawer" role="complementary" aria-labelledby="cmDrawerTitle">
       <button type="button" class="drawer-close" aria-label="Close" data-close-drawer>×</button>
-      <span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span>
+      <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
       <h2 id="cmDrawerTitle">Claims-Made policy, not Occurrence</h2>
       <p>This policy covers claims first made against your insured while the policy is active (and only for incidents after the retroactive date). It does not cover claims made after the policy ends unless an Extended Reporting Period is purchased.</p>
       <p class="compare-note">Not a like-for-like comparison with the Occurrence quotes.</p>
@@ -711,7 +709,7 @@
     <div class="agree-backdrop" id="agreeModal" hidden>
       <div class="agree-modal" role="dialog" aria-modal="true" aria-labelledby="agreeTitle">
         <button type="button" class="agree-close" aria-label="Close" data-close>×</button>
-        <span class="wordmark placeholder">Rivetr<small>Claims-Made</small></span>
+        <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
         <h2 id="agreeTitle">Before you continue</h2>
         <div class="agree-body">
           <p>This quote is for a <strong>claims-made</strong> General Liability policy, not occurrence. Coverage applies only if a claim is first made against the insured and reported while the policy is in force, for injury or damage that occurs after the retroactive date shown on the quote.</p>
@@ -881,22 +879,6 @@
     agreeModal.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeAgree));
     agreeModal.addEventListener('click', (e) => { if (e.target === agreeModal) closeAgree(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !agreeModal.hidden) closeAgree(); });
-
-    function setLayout(name) {
-      document.body.classList.toggle('plain-groups', name === 'plain');
-      document.body.classList.toggle('mixed-groups', name === 'mixed');
-      document.querySelectorAll('[data-layout]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layout === name)));
-      // Keep the choice in the URL so a refresh or shared link opens the same layout
-      try {
-        const url = new URL(location.href);
-        if (name === 'plain') url.searchParams.delete('layout'); else url.searchParams.set('layout', name);
-        history.replaceState(null, '', url);
-      } catch (e) { /* URL not writable here (e.g. some previews); the layout still switches */ }
-    }
-    document.querySelectorAll('[data-layout]').forEach((b) => b.addEventListener('click', () => setLayout(b.dataset.layout)));
-    // Option 01 (plain) is the default; ?layout=shaded or ?layout=mixed pick the others
-    const startLayout = new URLSearchParams(location.search).get('layout');
-    setLayout(['shaded', 'mixed'].includes(startLayout) ? startLayout : 'plain');
 
     // Screen flow: applicant -> business -> operations -> quote -> thanks, kept in the URL hash
     const screens = [...document.querySelectorAll('.screen')];
