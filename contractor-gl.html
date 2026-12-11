@@ -44,6 +44,16 @@
   .side-links a { font-size: 13px; font-weight: 500; color: #ffffff; text-decoration: none; letter-spacing: 0.3px; }
   .side-links a:hover { text-decoration: underline; }
   .side-links a:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
+  /* Citation display options (sidebar switch) */
+  body.cites-guide-only sup.cite { display: none; }
+  body.cites-guide-only .learn-doc sup.cite { display: inline; }
+  .cite-opts { margin-top: 26px; }
+  .cite-opts-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
+  .cite-opts-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cite-opt { font: 500 11px 'Montserrat', sans-serif; color: #ffffff; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; padding: 5px 9px; cursor: pointer; }
+  .cite-opt:hover { background: rgba(255,255,255,0.15); }
+  .cite-opt[aria-pressed="true"] { background: #ffffff; color: #26265a; border-color: #ffffff; font-weight: 600; }
+  .cite-opt:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
   .back-link {
     position: absolute; top: 32px; left: 36px;
     font-size: 12px; font-weight: 600; color: #3f5a46; text-decoration: none;
@@ -150,6 +160,12 @@
   .policy-note strong { display: block; font-size: 11.5px; margin-bottom: 3px; color: #3f330c; }
 
   .compare { align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 128px; font-size: 12px; color: #444; cursor: pointer; user-select: none; }
+  .compare .compare-text { max-width: 64px; text-align: center; line-height: 1.3; }
+  /* Not enough room beside the boxes: show Compare Carriers above them instead of dropping underneath */
+  @media (max-width: 1439px) {
+    .compare { order: -1; flex: 0 0 100%; flex-direction: row; margin-top: 0; }
+    .compare .compare-text { max-width: none; }
+  }
   .compare input { position: absolute; opacity: 0; pointer-events: none; }
   .compare .tick {
     width: 30px; height: 30px; border-radius: 50%; background: #e9f1ea;
@@ -283,10 +299,26 @@
   .drawer-close:focus-visible, .drawer a:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
   .drawer h2 { margin: 20px 0 14px; font-size: 19px; font-weight: 600; line-height: 1.35; color: #26265a; }
   .drawer p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: #3a3a4a; }
-  .drawer .compare-note {
-    padding: 10px 12px; border-radius: 6px; background: #fff7e0; border: 1px solid #f0d58a;
-    color: #5b4a12; font-weight: 500;
+  .drawer .drawer-links { margin-top: 4px; }
+  em.src { font-style: italic; }
+  .drawer .source-line { font-size: 12.5px; color: #8a8f9c; }
+  /* citation markers [n] from the legal-reviewed copy (v2.0); IRMI sources are listed in the Learn more guide */
+  /* Citation rollover: shows the source name */
+  .cite-n { cursor: help; }
+  .cite-n:hover, .cite-n:focus-visible { color: #26265a; }
+  .cite-n:focus-visible { outline: 1px solid #26265a; outline-offset: 1px; border-radius: 2px; }
+  .cite-tip {
+    position: fixed; z-index: 10000; max-width: 300px;
+    background: #26265a; color: #ffffff; font: 500 12px/1.45 'Montserrat', sans-serif;
+    padding: 8px 11px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    pointer-events: none; opacity: 0; transition: opacity 0.12s;
   }
+  .cite-tip.show { opacity: 1; }
+  .cite-tip b { font-weight: 700; margin-right: 4px; }
+  @media print { .cite-tip { display: none !important; } }
+  sup.cite { font-size: 0.68em; line-height: 0; color: #8a8f9c; margin-left: 1px; white-space: nowrap; }
+  sup.cite a { color: inherit; text-decoration: none; }
+  sup.cite a:hover { color: #26265a; text-decoration: underline; }
   .drawer a.learn-more {
     font-size: 13.5px; font-weight: 600; color: #26265a; text-decoration: underline;
     text-decoration-color: #7cc49a; text-decoration-thickness: 2px; text-underline-offset: 4px;
@@ -350,7 +382,6 @@
   .learn-close:focus-visible, .learn-action:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
   .learn-doc { overflow-y: auto; padding: 26px 32px 30px; font-size: 13.5px; line-height: 1.6; color: #2b2b3a; }
   .learn-doc h1 { margin: 0; font-size: 24px; font-weight: 600; color: #26265a; }
-  .learn-doc .learn-date { margin: 4px 0 16px; font-size: 12px; color: #8a8f9c; }
   .learn-doc h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: #26265a; }
   .learn-doc p { margin: 0 0 12px; }
   .learn-doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
@@ -359,7 +390,12 @@
   .learn-doc th, .learn-doc td { border: 1px solid #dfe2e7; padding: 8px 10px; text-align: left; vertical-align: top; }
   .learn-doc thead th { background: #eef6ea; color: #3f5a46; font-weight: 600; }
   .learn-doc tbody th { width: 22%; font-weight: 600; background: #fafafa; }
-  .learn-doc .learn-footer { margin-top: 20px; font-weight: 600; color: #26265a; }
+  .learn-doc h1 + p { margin-top: 14px; }
+  .learn-doc .learn-disclaimer { margin-top: 20px; font-style: italic; color: #5c5c70; }
+  .learn-doc .learn-sources-note { font-size: 12px; color: #8a8f9c; }
+  .learn-doc ol.learn-sources { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 12px; line-height: 1.5; color: #4a4a5a; }
+  .learn-doc ol.learn-sources a { color: #26265a; word-break: break-all; }
+  .learn-doc :target { background: #fff7e0; }
 
   /* Print just the guide */
   @media print {
@@ -407,7 +443,7 @@
   }
 
   /* Laptops: tighten the sidebar and gutters so both quote groups stay on one row */
-  @media (min-width: 901px) and (max-width: 1440px) {
+  @media (min-width: 901px) and (max-width: 1500px) {
     .sidebar { width: 260px; padding-left: 28px; padding-right: 28px; }
     .back-link { left: 28px; }
     .main { padding-left: 24px; padding-right: 24px; }
@@ -445,6 +481,13 @@
       <li><a href="#thanks">Thank you page</a></li>
       <li><a href="email-mockup.html">Email letter</a></li>
     </ul>
+    <div class="cite-opts" role="group" aria-label="Citation display">
+      <div class="cite-opts-label">Citations</div>
+      <div class="cite-opts-row">
+        <button type="button" class="cite-opt" data-cites="all" aria-pressed="false">01 · All screens</button>
+        <button type="button" class="cite-opt" data-cites="guide" aria-pressed="true">02 · Guide only</button>
+      </div>
+    </div>
   </aside>
 
   <main class="main">
@@ -624,7 +667,7 @@
         </ul>
         <div class="policy-note">
           <strong>Claims-Made policy (not Occurrence)</strong>
-          Covers claims first made and reported while the policy is active, for injury or damage occurring after the retroactive date. No coverage for claims made after the policy ends unless an Extended Reporting Period is purchased.
+          Coverage is triggered by a claim first made (and reported, where the form requires) during the policy period, for injury or damage occurring on or after the retroactive date. Extended Reporting Period terms, if any, are in the quote and policy form. <em class="src">Source: IRMI<sup class="cite">[1][10]</sup></em>.
         </div>
       </section>
         </div>
@@ -689,7 +732,7 @@
       <label class="compare">
         <input type="checkbox" id="compare" checked>
         <span class="tick">✔</span>
-        Compare Carriers
+        <span class="compare-text">Compare Carriers</span>
       </label>
     </div>
       <div class="nav quote-nav"><button class="btn btn-back" type="button" data-go="operations">BACK</button><button class="btn btn-next" type="button" data-go="thanks">NEXT</button></div>
@@ -701,10 +744,10 @@
     <aside class="drawer" id="cmDrawer" role="complementary" aria-labelledby="cmDrawerTitle">
       <button type="button" class="drawer-close" aria-label="Close" data-close-drawer>×</button>
       <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
-      <h2 id="cmDrawerTitle">Claims-Made policy, not Occurrence</h2>
-      <p>This policy covers claims first made against your insured while the policy is active (and only for incidents after the retroactive date). It does not cover claims made after the policy ends unless an Extended Reporting Period is purchased.</p>
-      <p class="compare-note">Not a like-for-like comparison with the Occurrence quotes.</p>
-      <a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a>
+      <h2 id="cmDrawerTitle">Claims-Made policy (not Occurrence)</h2>
+      <p>This quote is for a claims-made policy. Coverage is triggered when a claim is first made against the insured during the policy period, and the injury or damage must have occurred on or after the retroactive date shown on the declarations<sup class="cite">[1][9][10]</sup>. An Extended Reporting Period (ERP), where the policy provides one, is a set time after the policy ends during which a claim can be made as if it had been made during the policy period<sup class="cite">[6]</sup>.</p>
+      <p>Claims-made and occurrence policies use different coverage triggers<sup class="cite">[2][3]</sup>. The quote and policy form show the terms that apply.</p>
+      <p class="drawer-links"><a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a> <span class="source-line">| <em class="src">Source: IRMI</em></span></p>
     </aside>
 
     <!-- Rivetr acknowledgement popup (opened by Rivetr's SELECT) -->
@@ -714,11 +757,11 @@
         <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
         <h2 id="agreeTitle">Before you continue</h2>
         <div class="agree-body">
-          <p>This quote is for a <strong>claims-made</strong> General Liability policy, not occurrence. Coverage applies only if a claim is first made against the insured and reported while the policy is in force, for injury or damage that occurs after the retroactive date shown on the quote.</p>
-          <p>Coverage continues only while the policy stays in force. Renewing with the same carrier keeps the original retroactive date. If the policy is cancelled, non-renewed, or lapses, or the insured moves to another carrier, later claims are not covered unless an Extended Reporting Period is purchased or the new carrier honors the retro date.</p>
-          <p>Terms, conditions and pricing are subject to underwriting review. Please review these terms with your client before binding.</p>
+          <p>This quote is for a <strong>claims-made</strong> General Liability policy, not occurrence. Coverage is triggered by a claim first made against the insured during the policy period (and reported, where the form requires), for injury or damage occurring on or after the retroactive date shown on the quote<sup class="cite">[1][10]</sup>.</p>
+          <p>Coverage depends on the policy being in force when the claim is made, or on an Extended Reporting Period if one applies<sup class="cite">[6][9]</sup>. Renewal with the same carrier keeps the original retroactive date. A coverage gap exists when a claims-made policy is canceled, non-renewed, has its retroactive date advanced, or is replaced with an occurrence policy<sup class="cite">[9]</sup>. The quote and policy form state the retroactive date and any ERP.</p>
+          <p>Terms, conditions and pricing are subject to underwriting review. The full quote and policy form contain the complete terms. <em class="src">Source: IRMI (see Sources).</em></p>
         </div>
-        <label class="check agree-check"><input type="checkbox" id="agreeBox"><span class="box">✔</span><span>I have reviewed these terms with my client, and they understand this is a claims-made policy, not occurrence.</span></label>
+        <label class="check agree-check"><input type="checkbox" id="agreeBox"><span class="box">✔</span><span>I acknowledge that this quote is for a claims-made policy, not an occurrence policy.</span></label>
         <div class="agree-actions">
           <button type="button" class="btn btn-back" data-close>CANCEL</button>
           <button type="button" class="btn btn-next" id="agreeContinue" disabled>CONTINUE</button>
@@ -747,61 +790,121 @@
       </div>
       <article class="learn-doc">
         <h1 id="learnTitle">Claims-Made Coverage 101</h1>
-        <p class="learn-date">Nov 23, 2026</p>
-        <p><strong>Occurrence coverage responds to when the damage happens. Claims-made coverage responds to when the claim is made.</strong> That one difference changes how long your client's protection lasts, so claims-made is not the same product as the occurrence policy (CG 00 01) most contractors are used to.</p>
+        <p><strong>What triggers coverage differs.</strong> Under an occurrence policy, injury or damage taking place during the policy period is the trigger. Under a claims-made policy, the making of a claim is the trigger<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup>.</p>
 
-        <h2>Four terms to know</h2>
+        <h2>Terms as IRMI describes them</h2>
         <ul>
-          <li><strong>Claims-Made:</strong> Coverage applies only if a claim is first made against the insured and reported while the policy is in force, for injury or damage that occurs after the retroactive date.</li>
-          <li><strong>Retroactive (Retro) Date:</strong> The earliest date that injury or damage can occur and still be covered. It is printed on the declarations. Anything before it is not covered.</li>
-          <li><strong>Extended Reporting Period (ERP):</strong> A window after the policy ends to report claims from incidents that happened during the policy period. Availability, length and cost are set by the carrier and shown on the quote.</li>
-          <li><strong>Tail Coverage:</strong> The common name for an ERP the insured buys to stay protected after the policy ends, such as when a business closes, sells or switches carriers.</li>
+          <li><strong>Occurrence policy:</strong> Covers claims arising out of injury or damage that took place during the policy period, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+          <li><strong>Claims-made policy:</strong> Coverage is triggered when a claim is made against the insured during the policy period. In a claims-made CGL, the injury or damage must also have occurred after the retroactive date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-10">[10]</a></sup>. IRMI defines “made” as notice to the insured that a demand for money or services is being requested<sup class="cite"><a href="#src-2">[2]</a></sup>. Some claims-made forms also require the claim to be reported to the insurer within a specified period<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Retroactive (retro) date:</strong> A provision in many, though not all, claims-made policies that removes coverage for events before a specified date, even if the claim is first made during the policy period<sup class="cite"><a href="#src-5">[5]</a></sup>. In the claims-made CGL, IRMI commentary explains the date relates to when the bodily injury or property damage occurred, not to the earlier act that led to it<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>Extended Reporting Period (ERP):</strong> A designated period after a claims-made policy has expired in which a claim may be made and coverage triggered as if the claim had been made during the policy period<sup class="cite"><a href="#src-6">[6]</a></sup>. It generally applies to claims first made during the ERP for injury or damage that occurred before the policy expired<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Tail coverage:</strong> Tail coverage is a claims-made feature that lets the insured report claims made after a policy has expired or been canceled, for wrongful acts during that policy, for additional premium<sup class="cite"><a href="#src-7">[7]</a></sup>. An ERP is sometimes called a “tail”<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
         </ul>
 
-        <h2>What's different for your client</h2>
+        <h2>Timing and Continuity</h2>
         <ul>
-          <li><strong>The claim has to arrive while coverage is active.</strong> Damage that happened during the policy is not enough on its own.</li>
-          <li><strong>The retro date limits how far back coverage reaches.</strong> A new claims-made policy's retro date is often its inception date, so earlier work may not be covered. Check the date on the quote.</li>
-          <li><strong>Renewing with the same carrier keeps the original retro date.</strong> Coverage stays continuous as long as the policy is renewed without a lapse.</li>
-          <li><strong>Cancelling, non-renewing or lapsing ends the ability to report new claims,</strong> unless an ERP or tail is in place.</li>
-          <li><strong>Switching carriers can create a gap.</strong> The new carrier must honor the retro date, or the insured needs a tail.</li>
-          <li><strong>Contracts may require occurrence.</strong> Many GCs, owners and lenders do. Check before quoting.</li>
-          <li><strong>Price is not like-for-like.</strong> Claims-made premium often starts lower and steps up over time.</li>
-          <li><strong>Report incidents right away,</strong> even when no claim has been made.</li>
+          <li><strong>Which policy responds.</strong> Under occurrence, the policy in force when the injury occurred responds, even if the claim arrives years later. Under claims-made, the policy in force when the claim is first made responds<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Reporting</strong> Courts generally treat reporting requirements in claims-made forms as conditions of coverage and tend to enforce them strictly<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Gaps</strong> A coverage gap is when a claims-made policy is canceled or non-renewed, when the retroactive date is advanced, or when the policy is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>ERPs in the standard ISO claims-made CGL (illustration only).</strong> IRMI commentary describes a basic ERP that applies automatically at no added charge in those situations, and an optional supplemental ERP elected in writing within 60 days after the policy ends for additional premium, which the ISO form caps at 200% of the annual premium<sup class="cite"><a href="#src-8">[8]</a><a href="#src-9">[9]</a></sup>. Whether and how an ERP applies to this policy is stated in the quote and policy form.</li>
+          <li><strong>Occurrence and the tail.</strong> IRMI commentary notes that occurrence coverage inherently includes a tail, because it responds to injury during the policy period even when the claim comes later<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
         </ul>
 
         <h2>Occurrence vs. Claims-Made</h2>
         <div class="learn-table-wrap">
           <table>
-            <thead><tr><th scope="col"></th><th scope="col">Occurrence (CG 00 01)</th><th scope="col">Claims-Made (CG 00 02)</th></tr></thead>
+            <thead><tr><th scope="col"></th><th scope="col">Occurrence</th><th scope="col">Claims-Made</th></tr></thead>
             <tbody>
-              <tr><th scope="row">What triggers coverage</th><td>Injury or damage occurs during the policy period</td><td>Claim is first made and reported during the policy period, for damage after the retro date</td></tr>
-              <tr><th scope="row">Claim filed years later</th><td>Covered if the damage occurred during the policy period, even if the policy has ended</td><td>Covered only if a qualifying policy or ERP is in force when the claim is made</td></tr>
-              <tr><th scope="row">Retro date</th><td>Not applicable</td><td>Printed on the declarations; earlier incidents are not covered</td></tr>
-              <tr><th scope="row">When the policy ends</th><td>Past coverage stays in place</td><td>Reporting stops unless the insured renews or buys an ERP or tail</td></tr>
-              <tr><th scope="row">Renewing with the same carrier</th><td>New policy period, past years still protected</td><td>Keeps the original retro date, so coverage stays continuous</td></tr>
-              <tr><th scope="row">Switching carriers</th><td>Past years stay protected</td><td>Gap unless the new carrier honors the retro date or a tail is bought</td></tr>
-              <tr><th scope="row">Contract and lender fit</th><td>Generally accepted</td><td>May not satisfy occurrence requirements</td></tr>
-              <tr><th scope="row">Pricing pattern</th><td>Generally level</td><td>Often lower at first, stepping up over time</td></tr>
-              <tr><th scope="row">Best fit</th><td>Insureds who need long-term completed-ops protection or must meet contract requirements</td><td>Stable, long-term insureds who plan to stay with the carrier</td></tr>
+              <tr><th scope="row">What triggers coverage</th><td>Injury or damage occurs during the policy period<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup></td><td>A claim is first made against the insured during the policy period (and reported, where the form requires); injury or damage must be on or after the retro date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-4">[4]</a><a href="#src-10">[10]</a></sup></td></tr>
+              <tr><th scope="row">Claim made after the policy ends</th><td>The policy in force when the injury occurred responds, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a><a href="#src-10">[10]</a></sup></td><td>Generally not covered after the policy has ended, unless an ERP applies<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
+              <tr><th scope="row">Retro date</th><td>Described by IRMI as a claims-made provision<sup class="cite"><a href="#src-5">[5]</a></sup></td><td>Removes coverage for events before the specified date<sup class="cite"><a href="#src-5">[5]</a></sup></td></tr>
+              <tr><th scope="row">ERP / tail</th><td>Occurrence coverage inherently includes a tail<sup class="cite"><a href="#src-10">[10]</a></sup></td><td>ERP and tail provisions apply to claims-made policies<sup class="cite"><a href="#src-6">[6]</a><a href="#src-7">[7]</a></sup></td></tr>
+              <tr><th scope="row">Cancellation, non-renewal and replacement</th><td>Each policy responds to injury or damage in its own period<sup class="cite"><a href="#src-3">[3]</a></sup></td><td>A gap can result if the policy is canceled, non-renewed, has its retro date advanced, or is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2>Before you bind</h2>
+        <h2>Where these terms appear</h2>
         <ul>
-          <li>Explain in writing that this is claims-made, not occurrence.</li>
-          <li>Check contracts and certificate requirements for an occurrence-form requirement.</li>
-          <li>Confirm the retro date on the quote and keep it in your file.</li>
-          <li>Diary the renewal and keep coverage continuous.</li>
-          <li>Tell your client to report every incident right away.</li>
-          <li>Discuss a tail if the client may close, sell or switch carriers.</li>
+          <li>The retroactive date is shown on the policy declarations page<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li>ERP availability, length and cost, and any reporting requirements, are stated in the quote and policy form.</li>
         </ul>
-        <p class="learn-footer">Questions? Contact your BTIS underwriter.</p>
+
+        <p class="learn-disclaimer">This summary is educational. It does not recommend a coverage form for any insured; that decision is between the agent and the client.</p>
+
+        <h2 id="learnSources">Sources</h2>
+        <p class="learn-sources-note">IRMI content is paraphrased, not reproduced. All sources accessed December 10, 2026.</p>
+        <ol class="learn-sources">
+          <li id="src-1">IRMI. "claims-made policy." IRMI Insurance Definitions. International Risk Management Institute. <a href="https://www.irmi.com/term/insurance-definitions/claims-made-policy" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/claims-made-policy</a></li>
+          <li id="src-2">IRMI. "claims-made coverage trigger." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/claims-made-coverage-trigger" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/claims-made-coverage-trigger</a></li>
+          <li id="src-3">IRMI. "occurrence policy." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/occurrence-policy" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/occurrence-policy</a></li>
+          <li id="src-4">IRMI. "coverage trigger." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/coverage-trigger" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/coverage-trigger</a></li>
+          <li id="src-5">IRMI. "retroactive date." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/retroactive-date" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/retroactive-date</a></li>
+          <li id="src-6">IRMI. "extended reporting period (ERP)." IRMI Glossary. <a href="https://irmi.com/glossary?ancestors=x167491&amp;page=20" target="_blank" rel="noopener">https://irmi.com/glossary?ancestors=x167491&amp;page=20</a></li>
+          <li id="src-7">IRMI. "tail coverage." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/tail-coverage" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/tail-coverage</a></li>
+          <li id="src-8">IRMI. "basic extended reporting period (BERP)." IRMI Glossary. <a href="https://www.irmi.com/glossary?page=3" target="_blank" rel="noopener">https://www.irmi.com/glossary?page=3</a></li>
+          <li id="src-9">Stanovich, Craig. "The Claims-Made CGL Policy." IRMI Expert Commentary, November 1, 2012. <a href="https://www.irmi.com/articles/expert-commentary/the-claims-made-cgl-policy" target="_blank" rel="noopener">https://www.irmi.com/articles/expert-commentary/the-claims-made-cgl-policy</a></li>
+          <li id="src-10">Stanovich, Craig. "Claims-Made Policies—Timing Is Everything." IRMI Expert Commentary, November 17, 2023. <a href="https://www.irmi.com/articles/expert-commentary/claims-made-policies-timing-is-everything" target="_blank" rel="noopener">https://www.irmi.com/articles/expert-commentary/claims-made-policies-timing-is-everything</a></li>
+        </ol>
       </article>
     </div>
   </div>
 
+  <script>
+  // Citation rollover: hovering (or focusing) a citation number shows the source name from the Sources list
+  (function () {
+    var names = {};
+    document.querySelectorAll('ol.learn-sources li[id^="src-"]').forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.querySelectorAll('a').forEach(function (a) { a.remove(); });
+      names[li.id.slice(4)] = c.textContent.replace(/\s+/g, ' ').trim();
+    });
+    document.querySelectorAll('sup.cite').forEach(function (sup) {
+      if (sup.querySelector('a')) {
+        sup.querySelectorAll('a').forEach(function (a) {
+          a.classList.add('cite-n'); a.dataset.src = a.getAttribute('href').replace('#src-', '');
+        });
+      } else {
+        sup.innerHTML = sup.textContent.replace(/\[(\d+)\]/g, '<span class="cite-n" tabindex="0" data-src="$1">[$1]</span>');
+      }
+    });
+    var tip = document.createElement('div');
+    tip.className = 'cite-tip'; tip.setAttribute('role', 'tooltip'); tip.id = 'citeTip';
+    document.body.appendChild(tip);
+    function showTip(el) {
+      var n = el.dataset.src; if (!names[n]) return;
+      tip.innerHTML = '<b>[' + n + ']</b>'; tip.appendChild(document.createTextNode(names[n]));
+      el.setAttribute('aria-describedby', 'citeTip');
+      tip.classList.add('show');
+      var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      var top = r.top - h - 8; if (top < 8) top = r.bottom + 8;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    }
+    function hideTip(el) { tip.classList.remove('show'); if (el) el.removeAttribute('aria-describedby'); }
+    document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('.cite-n'); if (el) showTip(el); });
+    document.addEventListener('mouseout', function (e) { var el = e.target.closest && e.target.closest('.cite-n'); if (el) hideTip(el); });
+    document.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('cite-n')) showTip(e.target); });
+    document.addEventListener('focusout', function (e) { if (e.target.classList && e.target.classList.contains('cite-n')) hideTip(e.target); });
+    document.addEventListener('scroll', function () { hideTip(); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  })();
+  </script>
+  <script>
+  // Citation display options: 01 shows citation numbers on every screen, 02 only in the Learn more guide
+  (function () {
+    var btns = document.querySelectorAll('.cite-opt');
+    function setCites(mode) {
+      document.body.classList.toggle('cites-guide-only', mode !== 'all');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cites === mode)); });
+      try { localStorage.setItem('citeMode', mode); } catch (e) {}
+    }
+    var saved = 'guide';
+    try { saved = localStorage.getItem('citeMode') || 'guide'; } catch (e) {}
+    setCites(saved);
+    btns.forEach(function (b) { b.addEventListener('click', function () { setCites(b.dataset.cites); }); });
+  })();
+  </script>
   <script>
     function selectCard(card) {
       document.querySelectorAll('.card').forEach((c) => c.classList.remove('selected'));

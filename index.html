@@ -103,6 +103,32 @@
     pointer-events: none;
   }
 
+  /* Options 1 and 3: wider tiles (at least 206px, 5 across on desktop) so "Claims-Made Contractor / General Liability" fits on two lines */
+  @media (min-width: 701px) {
+    .panel-option-1 .submission-grid, .panel-option-3 .submission-grid { grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); }
+  }
+  .panel-option-1 .submission-card { height: auto; min-height: 50px; }
+  .claims-made-text { font-weight: 700; }
+  /* Option labels in the panel headings; Option 2 sits close under Option 1 */
+  .panel-option { font-weight: 500; font-size: 12px; color: #2f5a2f; padding: 2px 8px; border-radius: 9999px; background: rgba(255,255,255,0.55); }
+  .panel + .panel.panel-option-2, .panel + .panel.panel-option-3 { margin-top: 40px; }
+  /* Option 2: taller tiles with extra top padding so the pills sit clear of the text */
+  .panel-option-2 .submission-grid { row-gap: 20px; }
+  .panel-option-2 .submission-card { height: 64px; padding-top: 18px; padding-bottom: 8px; }
+  .panel-option-2 .submission-card-claims, .panel-option-2 .submission-card-new { top: -8px; }
+  /* Option 3: one Contractor GL tile with a small teal line naming both policy types */
+  .panel-option-3 .submission-card { height: 60px; }
+  .submission-card-sub { padding: 4px 6px; }
+  .submission-card-subline { display: block; margin-top: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0; color: #2f8f78; text-transform: none; white-space: nowrap; }
+  /* Teal "Claims-Made" pill (Option 2), styled like the NEW pill */
+  .submission-card-claims {
+    position: absolute; top: -7px; right: -6px;
+    font-family: 'Montserrat', sans-serif; font-size: 8.5px; font-weight: 700; color: #ffffff;
+    background: linear-gradient(90deg, #2f8f78 0%, #5fb79b 100%);
+    text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 7px; border-radius: 9999px;
+    box-shadow: 0 1px 3px rgba(47, 143, 120, 0.35); pointer-events: none; white-space: nowrap;
+  }
+
   @media (max-width: 1100px) {
     .submission-grid {
       grid-template-columns: repeat(4, 1fr);
@@ -795,13 +821,14 @@
     </defs>
   </svg>
 
-  <div class="panel">
+  <div class="panel panel-option-1">
     <div class="panel-heading">
-      <h2>Phase 1</h2>
+      <h2><span class="panel-option">Option 1</span></h2>
     </div>
     <div class="panel-body">
       <div class="submission-grid">
-        <a class="submission-card" href="contractor-gl.html" style="text-decoration:none">CONTRACTOR<br>GENERAL LIABILITY</a>
+        <div class="submission-card">CONTRACTOR<br>GENERAL LIABILITY</div>
+        <a class="submission-card submission-card-3line" href="contractor-gl.html" style="text-decoration:none"><span><strong class="claims-made-text">CLAIMS-MADE</strong> CONTRACTOR<br>GENERAL LIABILITY</span></a>
         <div class="submission-card">WORKERS'<br>COMP</div>
         <a class="submission-card" href="#" style="text-decoration:none">NON-CONTRACTORS<br>GL / BOP</a>
         <div class="submission-card" data-modal="pl">PROFESSIONAL<br>LIABILITY</div>
@@ -823,6 +850,75 @@
         <div class="submission-card" data-modal="personal"><span class="submission-card-new">New</span>PERSONAL<br>LINES</div>
         <div class="submission-card" data-modal="community"><span class="submission-card-new">New</span>NON-PROFIT<br>RISKS</div>
       </div>
+
+
+    </div>
+  </div>
+
+  <div class="panel panel-option-2">
+    <div class="panel-heading">
+      <h2><span class="panel-option">Option 2</span></h2>
+    </div>
+    <div class="panel-body">
+      <div class="submission-grid">
+        <div class="submission-card">CONTRACTOR<br>GENERAL LIABILITY</div>
+        <a class="submission-card" href="contractor-gl.html" style="text-decoration:none"><span class="submission-card-claims">Claims-Made</span>CONTRACTOR<br>GENERAL LIABILITY</a>
+        <div class="submission-card">WORKERS'<br>COMP</div>
+        <a class="submission-card" href="#" style="text-decoration:none">NON-CONTRACTORS<br>GL / BOP</a>
+        <div class="submission-card" data-modal="pl">PROFESSIONAL<br>LIABILITY</div>
+        <div class="submission-card">COMMERCIAL<br>AUTO</div>
+        <div class="submission-card" data-modal="excess">EXCESS</div>
+        <div class="submission-card">BONDS</div>
+
+        <div class="submission-card" data-modal="builders">BUILDERS<br>RISK</div>
+        <div class="submission-card" data-modal="vacant">VACANT<br>RISKS</div>
+        <div class="submission-card" data-modal="inland"><span class="submission-card-new">New</span>INLAND<br>MARINE</div>
+        <div class="submission-card" data-modal="special">SPECIAL<br>EVENTS</div>
+        <div class="submission-card" data-modal="hbb">HOME BASED<br>BUSINESS</div>
+        <div class="submission-card">CYBER<br>RISK</div>
+        <div class="submission-card">TRANSPORTATION</div>
+
+        <div class="submission-card">POLLUTION<br>LIABILITY</div>
+        <div class="submission-card">CANNABIS</div>
+        <div class="submission-card">BOAT/MARINA<br>CONTRACTORS GL</div>
+        <div class="submission-card" data-modal="personal"><span class="submission-card-new">New</span>PERSONAL<br>LINES</div>
+        <div class="submission-card" data-modal="community"><span class="submission-card-new">New</span>NON-PROFIT<br>RISKS</div>
+      </div>
+
+
+    </div>
+  </div>
+
+
+  <div class="panel panel-option-3">
+    <div class="panel-heading">
+      <h2><span class="panel-option">Option 3</span></h2>
+    </div>
+    <div class="panel-body">
+      <div class="submission-grid">
+        <a class="submission-card submission-card-sub" href="contractor-gl.html" style="text-decoration:none"><span>CONTRACTOR<br>GENERAL LIABILITY<small class="submission-card-subline">Occurrence &amp; Claims-Made</small></span></a>
+        <div class="submission-card">WORKERS'<br>COMP</div>
+        <a class="submission-card" href="#" style="text-decoration:none">NON-CONTRACTORS<br>GL / BOP</a>
+        <div class="submission-card" data-modal="pl">PROFESSIONAL<br>LIABILITY</div>
+        <div class="submission-card">COMMERCIAL<br>AUTO</div>
+        <div class="submission-card" data-modal="excess">EXCESS</div>
+        <div class="submission-card">BONDS</div>
+
+        <div class="submission-card" data-modal="builders">BUILDERS<br>RISK</div>
+        <div class="submission-card" data-modal="vacant">VACANT<br>RISKS</div>
+        <div class="submission-card" data-modal="inland"><span class="submission-card-new">New</span>INLAND<br>MARINE</div>
+        <div class="submission-card" data-modal="special">SPECIAL<br>EVENTS</div>
+        <div class="submission-card" data-modal="hbb">HOME BASED<br>BUSINESS</div>
+        <div class="submission-card">CYBER<br>RISK</div>
+        <div class="submission-card">TRANSPORTATION</div>
+
+        <div class="submission-card">POLLUTION<br>LIABILITY</div>
+        <div class="submission-card">CANNABIS</div>
+        <div class="submission-card">BOAT/MARINA<br>CONTRACTORS GL</div>
+        <div class="submission-card" data-modal="personal"><span class="submission-card-new">New</span>PERSONAL<br>LINES</div>
+        <div class="submission-card" data-modal="community"><span class="submission-card-new">New</span>NON-PROFIT<br>RISKS</div>
+      </div>
+
 
     </div>
   </div>
