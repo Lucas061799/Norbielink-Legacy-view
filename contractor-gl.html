@@ -45,8 +45,8 @@
   .side-links a:hover { text-decoration: underline; }
   .side-links a:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
   /* Citation display options (sidebar switch) */
-  body.cites-guide-only sup.cite { display: none; }
-  body.cites-guide-only .learn-doc sup.cite { display: inline; }
+  /* Option 02: no citation numbers, no "Source: IRMI" notes and no Sources section in Learn more */
+  body.cites-guide-only sup.cite, body.cites-guide-only .src-note, body.cites-guide-only .learn-sources-block { display: none; }
   .cite-opts { margin-top: 26px; }
   .cite-opts-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
   .cite-opts-row { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -239,7 +239,7 @@
   .btn-next { background: linear-gradient(180deg, #a6dcb4, #86c99a); color: #ffffff; }
   .btn:focus-visible, .select-btn:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
 
-  /* Quote in Progress panel: three boxes stacked (title, Claims-Made, Occurrence) */
+  /* Quote in Progress panel: three boxes stacked (title, Occurrence, Claims-Made) */
   .progress-panel { padding: 0 0 34px; display: grid; gap: 14px; }
   .panel-head, .qp-group {
     background: #ffffff; border-radius: 6px 0 0 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
@@ -485,7 +485,7 @@
       <div class="cite-opts-label">Citations</div>
       <div class="cite-opts-row">
         <button type="button" class="cite-opt" data-cites="all" aria-pressed="false">01 · All screens</button>
-        <button type="button" class="cite-opt" data-cites="guide" aria-pressed="true">02 · Guide only</button>
+        <button type="button" class="cite-opt" data-cites="guide" aria-pressed="true">02 · No citations</button>
       </div>
     </div>
   </aside>
@@ -527,18 +527,18 @@
             <p class="panel-product">Contractor General Liability</p>
             <h2>Quote in Progress…</h2>
           </div>
-          <div class="qp-group claims">
-            <div class="qp-label">Claims-Made</div>
-            <div class="qp-rows">
-              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
-            </div>
-          </div>
           <div class="qp-group occurrence">
             <div class="qp-label">Occurrence</div>
             <div class="qp-rows">
               <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
               <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
               <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
+          <div class="qp-group claims">
+            <div class="qp-label">Claims-Made</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
             </div>
           </div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
@@ -579,18 +579,18 @@
             <p class="panel-product">Contractor General Liability</p>
             <h2>Quote in Progress…</h2>
           </div>
-          <div class="qp-group claims">
-            <div class="qp-label">Claims-Made</div>
-            <div class="qp-rows">
-              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
-            </div>
-          </div>
           <div class="qp-group occurrence">
             <div class="qp-label">Occurrence</div>
             <div class="qp-rows">
               <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
               <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
               <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
+          <div class="qp-group claims">
+            <div class="qp-label">Claims-Made</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
             </div>
           </div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
@@ -623,18 +623,18 @@
             <p class="panel-product">Contractor General Liability</p>
             <h2>Quote in Progress…</h2>
           </div>
-          <div class="qp-group claims">
-            <div class="qp-label">Claims-Made</div>
-            <div class="qp-rows">
-              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
-            </div>
-          </div>
           <div class="qp-group occurrence">
             <div class="qp-label">Occurrence</div>
             <div class="qp-rows">
               <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
               <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
               <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
+          <div class="qp-group claims">
+            <div class="qp-label">Claims-Made</div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
             </div>
           </div>
           <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
@@ -646,33 +646,6 @@
     <section class="screen padded" data-screen="quote" data-stage="price" data-progress="100" hidden>
     <div class="quote-wrap">
     <div class="quotes">
-      <div class="card-group claims">
-        <div class="group-label">Claims-Made</div>
-        <div class="group-cards">
-      <!-- Placeholder carrier: replace name, price and features when available -->
-      <section class="card" data-carrier="riveter">
-        <div class="card-logo"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="136" height="60"></div>
-        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
-        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
-        <div class="market">Non-Admitted Claims-Made</div>
-        <div class="price-row"><div><div class="price">$799</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
-        <hr>
-        <ul class="features">
-          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
-          <li>Limits up to $1M/$2M/$2M</li>
-          <li>Blanket AI (Waiver Incl.)</li>
-          <li class="no">Remove Class Limitation</li>
-          <li class="no">Faulty Workmanship</li>
-          <li><span>CG 2037 Allow New Res. <span class="limit-note">(with limits)</span></span></li>
-        </ul>
-        <div class="policy-note">
-          <strong>Claims-Made policy (not Occurrence)</strong>
-          Coverage is triggered by a claim first made (and reported, where the form requires) during the policy period, for injury or damage occurring on or after the retroactive date. Extended Reporting Period terms, if any, are in the quote and policy form. <em class="src">Source: IRMI<sup class="cite">[1][10]</sup></em>.
-        </div>
-      </section>
-        </div>
-      </div>
-
       <div class="card-group occurrence">
         <div class="group-label">Occurrence</div>
         <div class="group-cards">
@@ -728,6 +701,32 @@
       </section>
         </div>
       </div>
+      <div class="card-group claims">
+        <div class="group-label">Claims-Made</div>
+        <div class="group-cards">
+      <!-- Placeholder carrier: replace name, price and features when available -->
+      <section class="card" data-carrier="riveter">
+        <div class="card-logo"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="136" height="60"></div>
+        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
+        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
+        <div class="market">Non-Admitted Claims-Made</div>
+        <div class="price-row"><div><div class="price">$799</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
+        <hr>
+        <ul class="features">
+          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
+          <li>Limits up to $1M/$2M/$2M</li>
+          <li>Blanket AI (Waiver Incl.)</li>
+          <li class="no">Remove Class Limitation</li>
+          <li class="no">Faulty Workmanship</li>
+          <li><span>CG 2037 Allow New Res. <span class="limit-note">(with limits)</span></span></li>
+        </ul>
+        <div class="policy-note">
+          <strong>Claims-Made policy (not Occurrence)</strong>
+          Coverage is triggered by a claim first made (and reported, where the form requires) during the policy period, for injury or damage occurring on or after the retroactive date. Extended Reporting Period terms, if any, are in the quote and policy form.<span class="src-note"> <em class="src">Source: IRMI<sup class="cite">[1][10]</sup></em>.</span>
+        </div>
+      </section>
+        </div>
+      </div>
 
       <label class="compare">
         <input type="checkbox" id="compare" checked>
@@ -747,7 +746,7 @@
       <h2 id="cmDrawerTitle">Claims-Made policy (not Occurrence)</h2>
       <p>This quote is for a claims-made policy. Coverage is triggered when a claim is first made against the insured during the policy period, and the injury or damage must have occurred on or after the retroactive date shown on the declarations<sup class="cite">[1][9][10]</sup>. An Extended Reporting Period (ERP), where the policy provides one, is a set time after the policy ends during which a claim can be made as if it had been made during the policy period<sup class="cite">[6]</sup>.</p>
       <p>Claims-made and occurrence policies use different coverage triggers<sup class="cite">[2][3]</sup>. The quote and policy form show the terms that apply.</p>
-      <p class="drawer-links"><a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a> <span class="source-line">| <em class="src">Source: IRMI</em></span></p>
+      <p class="drawer-links"><a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a> <span class="source-line src-note">| <em class="src">Source: IRMI</em></span></p>
     </aside>
 
     <!-- Rivetr acknowledgement popup (opened by Rivetr's SELECT) -->
@@ -759,7 +758,7 @@
         <div class="agree-body">
           <p>This quote is for a <strong>claims-made</strong> General Liability policy, not occurrence. Coverage is triggered by a claim first made against the insured during the policy period (and reported, where the form requires), for injury or damage occurring on or after the retroactive date shown on the quote<sup class="cite">[1][10]</sup>.</p>
           <p>Coverage depends on the policy being in force when the claim is made, or on an Extended Reporting Period if one applies<sup class="cite">[6][9]</sup>. Renewal with the same carrier keeps the original retroactive date. A coverage gap exists when a claims-made policy is canceled, non-renewed, has its retroactive date advanced, or is replaced with an occurrence policy<sup class="cite">[9]</sup>. The quote and policy form state the retroactive date and any ERP.</p>
-          <p>Terms, conditions and pricing are subject to underwriting review. The full quote and policy form contain the complete terms. <em class="src">Source: IRMI (see Sources).</em></p>
+          <p>Terms, conditions and pricing are subject to underwriting review. The full quote and policy form contain the complete terms.<span class="src-note"> <em class="src">Source: IRMI (see Sources).</em></span></p>
         </div>
         <label class="check agree-check"><input type="checkbox" id="agreeBox"><span class="box">✔</span><span>I acknowledge that this quote is for a claims-made policy, not an occurrence policy.</span></label>
         <div class="agree-actions">
@@ -832,6 +831,7 @@
 
         <p class="learn-disclaimer">This summary is educational. It does not recommend a coverage form for any insured; that decision is between the agent and the client.</p>
 
+        <div class="learn-sources-block">
         <h2 id="learnSources">Sources</h2>
         <p class="learn-sources-note">IRMI content is paraphrased, not reproduced. All sources accessed December 10, 2026.</p>
         <ol class="learn-sources">
@@ -846,6 +846,7 @@
           <li id="src-9">Stanovich, Craig. "The Claims-Made CGL Policy." IRMI Expert Commentary, November 1, 2012. <a href="https://www.irmi.com/articles/expert-commentary/the-claims-made-cgl-policy" target="_blank" rel="noopener">https://www.irmi.com/articles/expert-commentary/the-claims-made-cgl-policy</a></li>
           <li id="src-10">Stanovich, Craig. "Claims-Made Policies—Timing Is Everything." IRMI Expert Commentary, November 17, 2023. <a href="https://www.irmi.com/articles/expert-commentary/claims-made-policies-timing-is-everything" target="_blank" rel="noopener">https://www.irmi.com/articles/expert-commentary/claims-made-policies-timing-is-everything</a></li>
         </ol>
+        </div>
       </article>
     </div>
   </div>
@@ -891,7 +892,7 @@
   })();
   </script>
   <script>
-  // Citation display options: 01 shows citation numbers on every screen, 02 only in the Learn more guide
+  // Citation display options: 01 shows citation numbers and "Source: IRMI" notes everywhere; 02 hides both and the Sources section in Learn more
   (function () {
     var btns = document.querySelectorAll('.cite-opt');
     function setCites(mode) {
