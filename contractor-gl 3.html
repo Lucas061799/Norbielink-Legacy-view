@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contractor General Liability</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: #2b2b3a;
+    background: #fafafa;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 314px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #bcd9a0 0%, #a6d1a6 55%, #8fcdb4 100%);
+    padding: 140px 36px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sidebar::after {
+    content: "";
+    position: absolute;
+    left: -6px; bottom: -14px;
+    width: 230px; height: 325px;
+    background: url("logos/btis-b.svg") no-repeat left bottom / contain;
+    opacity: 0.32;
+    pointer-events: none;
+  }
+  .sidebar > :not(.back-link) { position: relative; z-index: 1; }
+  .back-link { z-index: 1; }
+  /* Thank you screen: keep the navigation, drop the submission number and progress bar */
+  body.on-thanks .sidebar .sub-label, body.on-thanks .sidebar .sub-number, body.on-thanks .sidebar .progress { display: none; }
+  body.on-thanks .side-links a[href="#thanks"] { color: #26265a; font-weight: 600; }
+  .side-divider { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.55); margin: 26px 0 18px; }
+  .side-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .side-links a { font-size: 13px; font-weight: 500; color: #ffffff; text-decoration: none; letter-spacing: 0.3px; }
+  .side-links a:hover { text-decoration: underline; }
+  .side-links a:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
+  /* Citation display options (sidebar switch) */
+  /* Option 02: no citation numbers and no Sources section in Learn more */
+  body.cites-guide-only sup.cite, body.cites-guide-only .learn-sources-block { display: none; }
+  .cite-opts { margin-top: 26px; }
+  .cite-opts-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-bottom: 8px; }
+  .cite-opts-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cite-opt { font: 500 11px 'Montserrat', sans-serif; color: #ffffff; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; padding: 5px 9px; cursor: pointer; }
+  .cite-opt:hover { background: rgba(255,255,255,0.15); }
+  .cite-opt[aria-pressed="true"] { background: #ffffff; color: #26265a; border-color: #ffffff; font-weight: 600; }
+  .cite-opt:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
+  .back-link {
+    position: absolute; top: 32px; left: 36px;
+    font-size: 12px; font-weight: 600; color: #3f5a46; text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .sub-label { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #ffffff; text-transform: uppercase; }
+  .sub-number { font-size: 17px; font-weight: 500; color: #3f5a46; margin-top: 2px; letter-spacing: 0.5px; }
+  .progress { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .progress-track { flex: 1; height: 10px; background: rgba(255,255,255,0.4); }
+  .progress-fill { height: 100%; width: 25%; background: #f1e27a; transition: width .3s ease; }
+  .progress-pct { font-size: 12px; color: #ffffff; }
+  .steps { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 18px; }
+  .steps li { font-size: 15px; font-weight: 500; color: #ffffff; letter-spacing: 0.3px; }
+  .steps li.current { color: #26265a; font-weight: 600; }
+  .steps a { color: inherit; text-decoration: none; }
+  .steps a:hover { text-decoration: underline; }
+  .steps a:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
+
+  /* Main */
+  .main { flex: 1; position: relative; padding: 144px 0 60px 40px; min-width: 0; }
+  .screen.padded { padding-right: 40px; }
+  .brand {
+    position: absolute; top: 0; right: 60px;
+    background: #26205e; width: 204px; height: 117px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand img { width: 118px; height: auto; }
+
+  .quote-wrap { width: fit-content; max-width: 100%; }
+  .quotes { display: flex; gap: 14px; align-items: stretch; justify-content: flex-start; flex-wrap: wrap; }
+  .card-group {
+    display: flex; flex-direction: column; gap: 10px;
+    border: 2px solid #7cc49a; border-radius: 10px; padding: 0 10px 12px;
+    background: linear-gradient(180deg, #bcd9a0 0%, #a6d1a6 55%, #8fcdb4 100%);
+    border-color: transparent; background-origin: border-box;
+  }
+  .card-group.occurrence .group-label { background: transparent; color: #3f5a46; }
+  .card-group.claims { background: linear-gradient(180deg, #d6d9de 0%, #bfc3ca 55%, #a7acb6 100%); background-origin: border-box; }
+  .card-group.claims .group-label { background: transparent; color: #4a4f5a; }
+  .group-cards { display: flex; gap: 14px; align-items: stretch; flex-wrap: wrap; justify-content: flex-start; flex: 1; }
+  .group-label {
+    height: 28px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #26265a;
+    background: #7cc49a; color: #ffffff; margin: 0 -10px; border-radius: 7px 7px 0 0;
+  }
+  .card {
+    width: 222px;
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 16px 13px 40px;
+    transition: box-shadow .15s ease, border-color .15s ease;
+  }
+  .card.selected { border-color: #7cc49a; box-shadow: 0 0 0 2px #7cc49a, 0 2px 8px rgba(0,0,0,0.08); }
+  .card-logo { height: 110px; display: flex; align-items: flex-end; padding: 0 4px 22px; position: relative; }
+  .wordmark { font-size: 26px; line-height: 1; color: #2c2c62; }
+  .wordmark.best { font-weight: 400; }
+  .wordmark.veta { font-weight: 400; letter-spacing: 8px; color: #3a3a4a; }
+  .wordmark.brivado { font-weight: 700; font-style: italic; color: #2b2f8f; letter-spacing: 1px; transform: skewX(-8deg); }
+  .rivetr-logo { display: block; height: auto; max-width: 100%; }
+
+  .field { position: relative; border: 2px solid #ececec; border-radius: 6px; margin-top: 18px; }
+  .field label {
+    position: absolute; top: -8px; left: 10px; background: #ffffff; padding: 0 3px;
+    font-size: 10px; color: #555;
+    max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .field select {
+    width: 100%; border: 0; background: transparent; font: 500 13px 'Montserrat', sans-serif; color: #2b2b3a;
+    padding: 12px 30px 12px 10px; appearance: none; cursor: pointer; text-overflow: ellipsis;
+    background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%;
+    background-size: 4px 4px; background-repeat: no-repeat;
+  }
+  .field select:focus { outline: none; }
+  .field:focus-within { border-color: #9fd2b2; }
+
+  .market { font-size: 13px; font-weight: 600; margin-top: 30px; }
+  .price-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .price { font-size: 27px; font-weight: 600; color: #26265a; line-height: 1; }
+  .per { font-size: 10px; color: #555; margin-top: 4px; }
+  .select-btn {
+    border: 0; border-radius: 8px; padding: 8px 10px;
+    background: linear-gradient(180deg, #a6dcb4, #86c99a);
+    color: #ffffff; font: 600 13px 'Montserrat', sans-serif; letter-spacing: 1.5px; cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  }
+  .card.selected .select-btn { background: linear-gradient(180deg, #4fae6b, #3b9457); }
+  hr { border: 0; border-top: 1px solid #ececec; margin: 24px 0 18px; }
+
+  body.hide-compare .features, body.hide-compare .card hr { display: none; }
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .features li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; font-size: 11.5px; color: #6a6a8a; line-height: 1.2; }
+  .features li::before { content: "✔"; color: #8fd07a; font-size: 14px; line-height: 1; }
+  .features li.no::before { content: "✕"; color: #f08a24; }
+  .features li:not(.no) { color: #2b2b3a; }
+  .features .limit-note { color: #8a6d1a; font-style: italic; white-space: nowrap; }
+  .policy-note {
+    margin-top: 18px; padding: 10px 12px; border-radius: 6px;
+    background: #fff7e0; border: 1px solid #f0d58a;
+    font-size: 11px; line-height: 1.4; color: #5b4a12;
+  }
+  .policy-note strong { display: block; font-size: 11.5px; margin-bottom: 3px; color: #3f330c; }
+
+  .compare { align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 128px; font-size: 12px; color: #444; cursor: pointer; user-select: none; }
+  .compare .compare-text { max-width: 64px; text-align: center; line-height: 1.3; }
+  /* Not enough room beside the boxes: show Compare Carriers above them instead of dropping underneath */
+  @media (max-width: 1439px) {
+    .compare { order: -1; flex: 0 0 100%; flex-direction: row; margin-top: 0; }
+    .compare .compare-text { max-width: none; }
+  }
+  .compare input { position: absolute; opacity: 0; pointer-events: none; }
+  .compare .tick {
+    width: 30px; height: 30px; border-radius: 50%; background: #e9f1ea;
+    display: flex; align-items: center; justify-content: center; color: #b9dcb0; font-size: 18px;
+  }
+  .compare input:checked + .tick { background: #8fd07a; color: #ffffff; }
+  .compare input:focus-visible + .tick { outline: 2px solid #3b9457; outline-offset: 2px; }
+
+  /* Flow: one screen visible at a time */
+  .screen[hidden] { display: none !important; }
+  .flow-layout { display: grid; grid-template-columns: minmax(0, 652px) 330px; justify-content: space-between; gap: 32px; align-items: start; }
+
+  /* Form screens */
+  .form { display: grid; gap: 22px; }
+  .row { display: flex; gap: 12px; }
+  .row > * { flex: 1; min-width: 0; }
+  .row > .grow-2 { flex: 2; }
+  .form .field { margin-top: 0; background: #ffffff; }
+  .field input, .field textarea {
+    width: 100%; border: 0; background: transparent; font: 500 13px 'Montserrat', sans-serif; color: #2b2b3a;
+    padding: 12px 10px;
+  }
+  .field textarea { resize: vertical; min-height: 58px; }
+  .field input:focus, .field textarea:focus { outline: none; }
+  .field.disabled { background: #f4f4f6; }
+  .field.disabled input { color: #9a9aac; }
+  .field .icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #8fd07a; font-size: 14px; line-height: 0; pointer-events: none; }
+  .field.has-icon input, .field.has-icon select { padding-right: 34px; }
+  .field .icon.info, .info-inline {
+    width: 16px; height: 16px; border-radius: 50%; background: #8fd07a; color: #ffffff;
+    font: 700 10px/16px 'Montserrat', sans-serif; text-align: center; font-style: normal;
+  }
+  .info-inline { display: inline-block; vertical-align: 1px; margin-left: 2px; }
+  .help { font-size: 10px; color: #4a6fa5; margin: -16px 0 0 12px; }
+  .req { color: #555; }
+  .check { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #444; cursor: pointer; width: fit-content; }
+  .check input { position: absolute; opacity: 0; pointer-events: none; }
+  .check .box {
+    width: 22px; height: 22px; border: 2px solid #e2e2e8; border-radius: 4px; background: #ffffff;
+    display: flex; align-items: center; justify-content: center; color: transparent; font-size: 16px;
+  }
+  .check input:checked + .box { color: #8fd07a; border-color: #cfe7c4; }
+  .check input:focus-visible + .box { outline: 2px solid #3b9457; outline-offset: 2px; }
+  .section-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 8px; }
+  .class-row { display: flex; gap: 12px; align-items: center; }
+  .class-row .field:first-child { flex: 1; min-width: 0; }
+  .class-row .field.pct { width: 100px; flex: none; }
+  .field.pct input { text-align: right; padding-right: 26px; }
+  .field.pct::after { content: "%"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; color: #9a9aac; }
+  .icon-btn { border: 0; background: none; color: #8fd07a; font-size: 22px; line-height: 1; cursor: pointer; width: 22px; padding: 0; }
+  .icon-btn:disabled { visibility: hidden; }
+  .total-row { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-right: 34px; font-size: 13px; font-weight: 600; }
+  .total-row .field { width: 100px; }
+  .question { display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 12.5px; font-weight: 600; line-height: 1.6; }
+  .switch { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: #444; cursor: pointer; flex-shrink: 0; }
+  .switch input { position: absolute; opacity: 0; pointer-events: none; }
+  .switch .track { width: 38px; height: 20px; border-radius: 10px; background: #e2e2e8; position: relative; transition: background .15s; }
+  .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .15s; }
+  .switch input:checked + .track { background: #8fd07a; }
+  .switch input:checked + .track::after { transform: translateX(18px); }
+  .switch input:focus-visible + .track { outline: 2px solid #3b9457; outline-offset: 2px; }
+  .nav { display: flex; justify-content: space-between; margin-top: 40px; }
+  .nav .spacer { flex: 1; }
+  .quote-nav { margin-top: 40px; padding-right: 124px; }
+  .btn {
+    border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+    font: 600 13px 'Montserrat', sans-serif; letter-spacing: 1.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .btn-back { background: #ffffff; color: #2b2b3a; }
+  .btn-next { background: linear-gradient(180deg, #a6dcb4, #86c99a); color: #ffffff; }
+  .btn:focus-visible, .select-btn:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+
+  /* Quote in Progress panel: three boxes stacked (title, Occurrence, Claims-Made) */
+  .progress-panel { padding: 0 0 34px; display: grid; gap: 14px; }
+  .panel-head, .qp-group {
+    background: #ffffff; border-radius: 6px 0 0 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 20px 24px 22px 28px;
+  }
+  .panel-head { display: grid; gap: 2px; }
+  .panel-product { margin: 0; font-size: 12px; font-weight: 600; color: #8a8f9c; }
+  .panel-head h2 { margin: 0; font-size: 20px; font-weight: 500; color: #26265a; line-height: 1.35; white-space: nowrap; }
+  .quote-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .quote-line .wordmark { font-size: 17px; }
+  .quote-line .wordmark.veta { letter-spacing: 5px; }
+  /* group boxes: outlined in their colour, title bar across the very top (like the price page groups) */
+  .qp-group { display: grid; gap: 12px; padding-top: 0; border: 2px solid; border-right: 0; overflow: hidden; } /* open on the right, where the box meets the page edge */
+  .qp-group.claims { border-color: #a3a7b0; }
+  .qp-group.occurrence { border-color: #83caa9; } /* btis Marketplace teal */
+  /* ISO form code before the policy type in each group label: Inter for clearer letters and numbers */
+  .form-no { font-family: 'Inter', 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.5px; white-space: pre; }
+  /* ISO form codes in running text (slide-in panel, Learn more): Inter, like the group labels */
+  .form-code { font-family: 'Inter', 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+  .drawer .form-tag {
+    display: inline-block; margin: 14px 0 0; padding: 4px 10px; border-radius: 4px;
+    background: #a3a7b0; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  }
+  .qp-label {
+    margin: 0 -24px 4px -28px; padding: 4px 24px 4px 28px; text-align: center;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #ffffff;
+  }
+  .qp-group.claims .qp-label { background: #a3a7b0; }
+  .qp-group.occurrence .qp-label { background: #83caa9; }
+  .qp-rows { display: grid; gap: 18px; }
+  .carrier-with-tip { display: inline-flex; align-items: center; gap: 8px; position: relative; }
+  .info-tip {
+    width: 18px; height: 18px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    background: #8fd07a; color: #ffffff; font: 700 11px/18px 'Montserrat', sans-serif; text-align: center;
+  }
+  .info-tip:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+
+  /* Claims-made slide-in panel (opened by the Rivetr "i") */
+  .drawer-backdrop {
+    position: fixed; inset: 0; z-index: 1100; background: rgba(20, 20, 40, 0.35);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s;
+  }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 1101; width: 380px; max-width: 100%;
+    background: #ffffff; box-shadow: -8px 0 24px rgba(0,0,0,0.15); overflow-y: auto;
+    padding: 28px 28px 32px; transform: translateX(100%); visibility: hidden;
+    transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  body.drawer-open .drawer { transform: none; visibility: visible; transition: transform .3s ease; }
+  /* Wide screens: the panel pushes the page over instead of covering it */
+  @media (min-width: 901px) {
+    body { transition: padding-right .3s ease; }
+    body.drawer-open { padding-right: 380px; }
+    .drawer { box-shadow: -1px 0 0 #e6e8ec, -6px 0 16px rgba(0,0,0,0.06); }
+  }
+  /* Phones: not enough room to push, so the panel slides over a dimmed page */
+  @media (max-width: 900px) {
+    body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+  }
+  .drawer-close {
+    position: absolute; top: 14px; right: 16px; border: 0; background: none; cursor: pointer;
+    font-size: 26px; line-height: 1; color: #8a8f9c; padding: 4px;
+  }
+  .drawer-close:hover { color: #26265a; }
+  .drawer-close:focus-visible, .drawer a:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+  .drawer h2 { margin: 20px 0 14px; font-size: 19px; font-weight: 600; line-height: 1.35; color: #26265a; }
+  .drawer p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: #3a3a4a; }
+  .drawer .drawer-links { margin-top: 4px; }
+  /* citation markers [n] from the legal-reviewed copy (v2.0); sources are listed in the Learn more guide */
+  /* Citation rollover: shows the source name */
+  .cite-n { cursor: help; }
+  .cite-n:hover, .cite-n:focus-visible { color: #26265a; }
+  .cite-n:focus-visible { outline: 1px solid #26265a; outline-offset: 1px; border-radius: 2px; }
+  .cite-tip {
+    position: fixed; z-index: 10000; max-width: 300px;
+    background: #26265a; color: #ffffff; font: 500 12px/1.45 'Montserrat', sans-serif;
+    padding: 8px 11px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    pointer-events: none; opacity: 0; transition: opacity 0.12s;
+  }
+  .cite-tip.show { opacity: 1; }
+  .cite-tip b { font-weight: 700; margin-right: 4px; }
+  @media print { .cite-tip { display: none !important; } }
+  sup.cite { font-size: 0.68em; line-height: 0; color: #8a8f9c; margin-left: 1px; white-space: nowrap; }
+  sup.cite a { color: inherit; text-decoration: none; }
+  sup.cite a:hover { color: #26265a; text-decoration: underline; }
+  .drawer a.learn-more {
+    font-size: 13.5px; font-weight: 600; color: #26265a; text-decoration: underline;
+    text-decoration-color: #7cc49a; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) { body, .drawer, .drawer-backdrop { transition: none !important; } }
+  .quote-line .amount { font-size: 24px; font-weight: 500; color: #26265a; }
+  .refresh {
+    justify-self: center; border: 0; border-radius: 8px; padding: 7px 14px; background: #ececef; color: #b4b4c0;
+    font: 600 10.5px 'Montserrat', sans-serif; letter-spacing: 1px; cursor: not-allowed;
+  }
+
+  /* Rivetr acknowledgement popup */
+  .agree-backdrop {
+    position: fixed; inset: 0; z-index: 1000; background: rgba(20, 20, 40, 0.45);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .agree-backdrop[hidden] { display: none; }
+  .agree-modal {
+    position: relative; width: 520px; max-width: 100%; max-height: calc(100vh - 40px); overflow-y: auto;
+    background: #ffffff; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    padding: 28px 28px 24px;
+  }
+  .agree-modal h2 { margin: 18px 0 10px; font-size: 20px; font-weight: 600; color: #26265a; }
+  .agree-body {
+    font-size: 13px; line-height: 1.6; color: #444; background: #f6f7f9; border: 1px solid #e6e8ec;
+    border-radius: 8px; padding: 12px 14px; max-height: 300px; overflow-y: auto;
+  }
+  .agree-body p { margin: 0 0 10px; }
+  .agree-body p:last-child { margin-bottom: 0; }
+  .agree-check { margin-top: 18px; font-size: 13px; line-height: 1.5; color: #2b2b3a; font-weight: 500; align-items: flex-start; width: auto; }
+  .agree-check .box { flex-shrink: 0; margin-top: 1px; }
+  .agree-actions { display: flex; justify-content: space-between; margin-top: 24px; }
+  .btn-next:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+  .agree-close {
+    position: absolute; top: 12px; right: 14px; border: 0; background: none; cursor: pointer;
+    font-size: 24px; line-height: 1; color: #8a8f9c; padding: 4px;
+  }
+  .agree-close:hover { color: #26265a; }
+  .agree-close:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+
+  /* Claims-Made Coverage 101 guide popup */
+  .learn-backdrop {
+    position: fixed; inset: 0; z-index: 1200; background: rgba(20, 20, 40, 0.45);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .learn-backdrop[hidden] { display: none; }
+  .learn-modal {
+    width: 760px; max-width: 100%; max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+    background: #ffffff; border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden;
+  }
+  .learn-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px;
+    border-bottom: 1px solid #e6e8ec; background: #f7f8fa;
+  }
+  .learn-action { font-size: 12px; padding: 8px 14px; text-decoration: none; display: inline-block; }
+  .learn-close {
+    margin-left: auto; border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1;
+    color: #8a8f9c; padding: 4px;
+  }
+  .learn-close:hover { color: #26265a; }
+  .learn-close:focus-visible, .learn-action:focus-visible { outline: 2px solid #3b9457; outline-offset: 2px; }
+  .learn-doc { overflow-y: auto; padding: 26px 32px 30px; font-size: 13.5px; line-height: 1.6; color: #2b2b3a; }
+  .learn-doc h1 { margin: 0; font-size: 24px; font-weight: 600; color: #26265a; }
+  .learn-doc h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; color: #26265a; }
+  .learn-doc p { margin: 0 0 12px; }
+  .learn-doc ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .learn-table-wrap { overflow-x: auto; }
+  .learn-doc table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 12.5px; line-height: 1.45; }
+  .learn-doc th, .learn-doc td { border: 1px solid #dfe2e7; padding: 8px 10px; text-align: left; vertical-align: top; }
+  .learn-doc thead th { background: #eef6ea; color: #3f5a46; font-weight: 600; }
+  .learn-doc tbody th { width: 22%; font-weight: 600; background: #fafafa; }
+  .learn-doc h1 + p { margin-top: 14px; }
+  .learn-doc .learn-disclaimer { margin-top: 20px; font-style: italic; color: #5c5c70; }
+  .learn-doc .learn-sources-note { font-size: 12px; color: #8a8f9c; }
+  .learn-doc ol.learn-sources { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 12px; line-height: 1.5; color: #4a4a5a; }
+  .learn-doc ol.learn-sources a { color: #26265a; word-break: break-all; }
+  .learn-doc :target { background: #fff7e0; }
+
+  /* Print just the guide */
+  @media print {
+    body.print-learn { display: block !important; zoom: 1 !important; padding: 0 !important; min-height: 0 !important; background: #ffffff; }
+    body.print-learn > :not(#learnModal) { display: none !important; }
+    body.print-learn .learn-backdrop { position: static; display: block; background: none; padding: 0; }
+    body.print-learn .learn-modal { width: auto; max-height: none; box-shadow: none; border-radius: 0; overflow: visible; display: block; }
+    body.print-learn .learn-toolbar { display: none; }
+    body.print-learn .learn-doc { overflow: visible; padding: 0; }
+    body.print-learn .learn-doc tr { break-inside: avoid; }
+    body.print-learn .learn-doc h2 { break-after: avoid; }
+  }
+
+  /* Thank you */
+  .thanks { max-width: 720px; padding-top: 20px; }
+  .thanks h1 { font-size: 46px; font-weight: 500; margin: 0 0 40px; color: #1f1f2b; }
+  .thanks p { font-size: 19px; line-height: 1.7; margin: 0 0 44px; color: #2b2b3a; }
+  .thanks strong { font-weight: 600; }
+  .thanks a:not(.btn-return) {
+    color: #26265a; font-weight: 500; text-decoration: underline;
+    text-decoration-color: #7cc49a; text-decoration-thickness: 2px; text-underline-offset: 4px;
+  }
+  .thanks a:not(.btn-return):hover { color: #3a3380; text-decoration-color: #4fae6b; }
+  .btn-return {
+    display: inline-block; border-radius: 12px; padding: 14px 22px;
+    background: linear-gradient(180deg, #a6dcb4, #86c99a); color: #ffffff !important;
+    font-size: 17px; font-weight: 500; letter-spacing: 0.5px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    text-decoration: none;
+  }
+  .thanks p.email-note { font-size: 13px; color: #6a6a8a; margin: 18px 0 0; line-height: 1.5; }
+  .btn-return:hover { text-decoration: none !important; filter: brightness(1.04); }
+
+  @media (max-width: 1100px) {
+    .flow-layout { grid-template-columns: minmax(0, 1fr); }
+    .progress-panel { max-width: 420px; }
+    .panel-head, .qp-group { border-radius: 6px; }
+    .qp-group.claims { border-right: 2px solid #a3a7b0; }
+    .qp-group.occurrence { border-right: 2px solid #83caa9; }
+  }
+  @media (max-width: 600px) {
+    .row { flex-direction: column; }
+    .question { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .thanks h1 { font-size: 36px; }
+    .thanks p { font-size: 16px; }
+  }
+
+  /* Laptops: tighten the sidebar and gutters so both quote groups stay on one row */
+  @media (min-width: 901px) and (max-width: 1500px) {
+    .sidebar { width: 260px; padding-left: 28px; padding-right: 28px; }
+    .back-link { left: 28px; }
+    .main { padding-left: 24px; padding-right: 24px; }
+  }
+  /* Large monitors: scale the whole layout up so cards and text grow together */
+  @media (min-width: 1800px) { body { zoom: 1.2; min-height: calc(100vh / 1.2); } }
+  @media (min-width: 2300px) { body { zoom: 1.45; min-height: calc(100vh / 1.45); } }
+  @media (min-width: 3200px) { body { zoom: 1.9; min-height: calc(100vh / 1.9); } }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    .sidebar { width: 100%; padding: 60px 24px 24px; }
+    .sidebar::after { display: none; }
+    .main { padding: 150px 16px 40px; }
+    .brand { right: 16px; }
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="back-link" href="index.html">← Back to marketplace</a>
+    <div class="sub-label">Submission Number</div>
+    <div class="sub-number">QMGL0416403</div>
+    <div class="progress">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-pct" id="progressPct">25%</span>
+    </div>
+    <ul class="steps">
+      <li data-stage="applicant"><a href="#applicant">Applicant Information</a></li>
+      <li data-stage="operations"><a href="#operations">Business Operations</a></li>
+      <li data-stage="price"><a href="#quote">Price Indication</a></li>
+    </ul>
+    <hr class="side-divider">
+    <ul class="side-links" aria-label="Jump to">
+      <li><a href="#thanks">Thank you page</a></li>
+      <li><a href="email-mockup.html">Email letter</a></li>
+    </ul>
+    <div class="cite-opts" role="group" aria-label="Citation display">
+      <div class="cite-opts-label">Citations</div>
+      <div class="cite-opts-row">
+        <button type="button" class="cite-opt" data-cites="all" aria-pressed="false">01 · All screens</button>
+        <button type="button" class="cite-opt" data-cites="guide" aria-pressed="true">02 · No citations</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="brand">
+      <img src="logos/btis-marketplace.svg" alt="btis Marketplace">
+    </div>
+
+    <!-- Step 1: Applicant Information (25%) -->
+    <section class="screen" data-screen="applicant" data-stage="applicant" data-progress="25">
+      <div class="flow-layout">
+        <form class="form" data-next="business">
+          <div class="row">
+            <div class="field"><label for="exp">Years of Experience<span class="req">*</span></label>
+              <select id="exp" required><option>Less than 1 year</option><option>1-2 years</option><option>3-5 years</option><option>6-10 years</option><option>11-18 years</option><option selected>19+ years</option></select></div>
+            <div class="field"><label for="yib">Years in Business<span class="req">*</span></label>
+              <select id="yib" required><option>New venture</option><option>1-2 years in business</option><option>3-5 years in business</option><option>6-14 years in business</option><option selected>15+ years in business</option></select></div>
+            <div class="field"><label for="prior">Prior Insurance History<span class="req">*</span></label>
+              <select id="prior" required><option>No prior coverage</option><option>Less than 1 year of coverage</option><option>1-3 years of coverage</option><option selected>4+ years of coverage, no lapse</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="first">Applicant First Name<span class="req">*</span></label><input id="first" required value="Jordan"></div>
+            <div class="field"><label for="middle">Middle Name</label><input id="middle"></div>
+            <div class="field"><label for="last">Last Name<span class="req">*</span></label><input id="last" required value="Ellis"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="phone">Phone<span class="req">*</span></label><input id="phone" type="tel" required value="(555) 014-2290"></div>
+            <div class="field"><label for="mobile">Mobile</label><input id="mobile" type="tel"></div>
+          </div>
+          <div class="field has-icon"><label for="email">Email<span class="req">*</span></label><input id="email" type="email" required value="jordan.ellis@example.com"><span class="icon">●</span></div>
+          <div class="field" style="margin-top:14px"><label for="website">Website Address</label><input id="website" type="url" placeholder="https://"></div>
+          <div class="help">Example: https://example.com</div>
+          <label class="check"><input type="checkbox" id="spanish"><span class="box">✔</span>Spanish speaking inspection required</label>
+          <div class="nav"><span class="spacer"></span><button class="btn btn-next" type="submit">NEXT</button></div>
+        </form>
+        <aside class="progress-panel" aria-label="Quote in progress">
+          <div class="panel-head">
+            <p class="panel-product">Contractor General Liability</p>
+            <h2>Quote in Progress…</h2>
+          </div>
+          <div class="qp-group occurrence">
+            <div class="qp-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
+              <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
+              <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
+          <div class="qp-group claims">
+            <div class="qp-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+            </div>
+          </div>
+          <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 2: Applicant Information, business details (50%) -->
+    <section class="screen" data-screen="business" data-stage="applicant" data-progress="50" hidden>
+      <div class="flow-layout">
+        <form class="form" data-next="operations" data-back="applicant">
+          <div class="row">
+            <div class="field has-icon grow-2"><label for="license">Contractors License or App. Fee Number</label><input id="license" value="ABC 123"><span class="icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4" stroke-linecap="round"/></svg></span></div>
+            <div class="field"><label for="effective">Effective Date<span class="req">*</span></label><input id="effective" type="date" required value="2026-11-17"></div>
+          </div>
+          <div class="field"><label for="dba">DBA<span class="req">*</span></label><input id="dba" required value="Ellis Carpentry"></div>
+          <div class="row">
+            <div class="field disabled"><label for="legal">Legal Business Name<span class="req">*</span></label><input id="legal" disabled></div>
+            <div class="field"><label for="entity">Entity Type<span class="req">*</span></label>
+              <select id="entity" required><option selected>Sole Proprietor or Individual</option><option>Partnership</option><option>LLC</option><option>Corporation</option></select></div>
+          </div>
+          <div class="help">Legal Business Name must be the same as the insured's name</div>
+          <div class="field"><label for="street">Business Street Address<span class="req">*</span></label><input id="street" required value="1200 Sample Ridge Court"></div>
+          <div class="row">
+            <div class="field"><label for="city">City<span class="req">*</span></label><input id="city" required value="Rocklin"></div>
+            <div class="field"><label for="state">State/Province<span class="req">*</span></label>
+              <select id="state" required><option>AZ</option><option selected>CA</option><option>NV</option><option>OR</option><option>TX</option><option>WA</option></select></div>
+            <div class="field"><label for="zip">Postal Code<span class="req">*</span></label><input id="zip" required inputmode="numeric" value="95765"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="mailing" checked><span class="box">✔</span>Mailing is the same as business</label>
+          <div class="section-head"><span>Classification - add up to 4</span><span style="width:134px">% of Work</span></div>
+          <div id="classRows"></div>
+          <div class="total-row">Total:<div class="field disabled pct"><input id="pctTotal" disabled value="100"></div></div>
+          <div class="nav"><button class="btn btn-back" type="button" data-go="applicant">BACK</button><button class="btn btn-next" type="submit">NEXT</button></div>
+        </form>
+        <aside class="progress-panel" aria-label="Quote in progress">
+          <div class="panel-head">
+            <p class="panel-product">Contractor General Liability</p>
+            <h2>Quote in Progress…</h2>
+          </div>
+          <div class="qp-group occurrence">
+            <div class="qp-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
+              <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
+              <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
+          <div class="qp-group claims">
+            <div class="qp-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+            </div>
+          </div>
+          <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 3: Business Operations (75%) -->
+    <section class="screen" data-screen="operations" data-stage="operations" data-progress="75" hidden>
+      <div class="flow-layout">
+        <form class="form" data-next="quote" data-back="business">
+          <div class="row">
+            <div class="field has-icon"><label for="receipts">Annual Gross Receipts<span class="req">*</span></label><input id="receipts" required value="$ 150,000"><span class="icon info" title="More information">i</span></div>
+            <div class="field has-icon"><label for="payroll">Annual Employee Payroll<span class="req">*</span></label><input id="payroll" required value="$ 0"><span class="icon info" title="More information">i</span></div>
+          </div>
+          <div class="row">
+            <div class="field disabled" id="employeesField"><label for="employees"># of Employees<span class="req">*</span></label><input id="employees" type="number" min="0" disabled value="0"></div>
+            <div class="field has-icon"><label for="owners"># of Active Owners<span class="req">*</span></label><input id="owners" type="number" min="1" required value="1"><span class="icon info" title="More information">i</span></div>
+          </div>
+          <div class="field"><label for="ops">Description of Operations<span class="req">*</span></label>
+            <textarea id="ops" required>Residential remodeling carpentry: cabinets, trim, decks and framing repairs.</textarea></div>
+          <div class="question">Does the applicant hire subcontractors?
+            <label class="switch"><input type="checkbox" id="subs"><span class="track"></span><span class="switch-text">No</span></label></div>
+          <div class="question"><span>Does the applicant perform new residential work prior to Certificate of Occupancy? <span class="info-inline" title="More information">i</span></span>
+            <label class="switch"><input type="checkbox" id="newres"><span class="track"></span><span class="switch-text">No</span></label></div>
+          <div class="nav"><button class="btn btn-back" type="button" data-go="business">BACK</button><button class="btn btn-next" type="submit">NEXT</button></div>
+        </form>
+        <aside class="progress-panel" aria-label="Quote in progress">
+          <div class="panel-head">
+            <p class="panel-product">Contractor General Liability</p>
+            <h2>Quote in Progress…</h2>
+          </div>
+          <div class="qp-group occurrence">
+            <div class="qp-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
+              <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
+              <div class="quote-line"><span class="wordmark brivado">BRIVADO</span><span class="amount">$889</span></div>
+            </div>
+          </div>
+          <div class="qp-group claims">
+            <div class="qp-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
+            <div class="qp-rows">
+              <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
+            </div>
+          </div>
+          <button class="refresh" type="button" disabled>Refresh My Quote ⟳</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 4: Price Indication (100%) -->
+    <section class="screen padded" data-screen="quote" data-stage="price" data-progress="100" hidden>
+    <div class="quote-wrap">
+    <div class="quotes">
+      <div class="card-group occurrence">
+        <div class="group-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
+        <div class="group-cards">
+      <section class="card">
+        <div class="card-logo"><span class="wordmark best">best choice</span></div>
+        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
+        <div class="field"><label>Deductible:</label><select><option>$2,500</option><option>$1,000</option><option>$5,000</option></select></div>
+        <div class="market">Admitted Occurrence</div>
+        <div class="price-row"><div><div class="price">$842</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
+        <hr>
+        <ul class="features">
+          <li>Admitted, Rated A (Excellent) by AM Best</li>
+          <li>Limits up to $1M/$2M/$2M</li>
+          <li>Blanket AI (Waiver Incl.)</li>
+          <li>Remove Class Limitation</li>
+          <li>Faulty Workmanship</li>
+          <li class="no">CG 2037 Allow New Res.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-logo"><span class="wordmark veta">VETA</span></div>
+        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
+        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
+        <div class="market">Non-Admitted Occurrence</div>
+        <div class="price-row"><div><div class="price">$1,241</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
+        <hr>
+        <ul class="features">
+          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
+          <li>Limits up to $1M/$2M/$2M</li>
+          <li>Blanket AI (Waiver Incl.)</li>
+          <li class="no">Remove Class Limitation</li>
+          <li class="no">Faulty Workmanship</li>
+          <li>CG 2037 Allow New Res</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-logo"><span class="wordmark brivado">BRIVADO</span></div>
+        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
+        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
+        <div class="market">Non-Admitted Occurrence</div>
+        <div class="price-row"><div><div class="price">$889</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
+        <hr>
+        <ul class="features">
+          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
+          <li>Limits up to $1M/$2M/$2M</li>
+          <li>Blanket AI (Waiver Included)</li>
+          <li class="no">Remove Class Limitation</li>
+          <li>Faulty Workmanship</li>
+          <li>CG 2037 Allow New Res</li>
+        </ul>
+      </section>
+        </div>
+      </div>
+      <div class="card-group claims">
+        <div class="group-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
+        <div class="group-cards">
+      <!-- Placeholder carrier: replace name, price and features when available -->
+      <section class="card" data-carrier="riveter">
+        <div class="card-logo"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="136" height="60"></div>
+        <div class="field"><label>Limits:</label><select><option>1M/2M/2M</option><option>1M/1M/1M</option><option>500K/1M/1M</option></select></div>
+        <div class="field"><label>Deductible:</label><select><option>$1,000</option><option>$2,500</option><option>$5,000</option></select></div>
+        <div class="market">Non-Admitted Claims-Made</div>
+        <div class="price-row"><div><div class="price">$799</div><div class="per">annually</div></div><button class="select-btn">SELECT</button></div>
+        <hr>
+        <ul class="features">
+          <li>Non-Admitted, Rated A- (Excellent) by AM Best</li>
+          <li>Limits up to $1M/$2M/$2M</li>
+          <li>Blanket AI (Waiver Incl.)</li>
+          <li class="no">Remove Class Limitation</li>
+          <li class="no">Faulty Workmanship</li>
+          <li><span>CG 2037 Allow New Res. <span class="limit-note">(with limits)</span></span></li>
+        </ul>
+        <div class="policy-note">
+          <strong>Claims-Made policy (not Occurrence)</strong>
+          Coverage is triggered by a claim first made (and reported, where the form requires) during the policy period, for injury or damage occurring on or after the retroactive date. Extended Reporting Period terms, if any, are in the quote and policy form.
+        </div>
+      </section>
+        </div>
+      </div>
+
+      <label class="compare">
+        <input type="checkbox" id="compare" checked>
+        <span class="tick">✔</span>
+        <span class="compare-text">Compare Carriers</span>
+      </label>
+    </div>
+      <div class="nav quote-nav"><button class="btn btn-back" type="button" data-go="operations">BACK</button><button class="btn btn-next" type="button" data-go="thanks">NEXT</button></div>
+    </div>
+    </section>
+
+    <!-- Claims-made slide-in panel (opened by the Rivetr "i" in Quote in Progress) -->
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer" id="cmDrawer" role="complementary" aria-labelledby="cmDrawerTitle">
+      <button type="button" class="drawer-close" aria-label="Close" data-close-drawer>×</button>
+      <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
+      <p class="form-tag"><span class="form-code">CG 00 02</span>&nbsp;&nbsp;·&nbsp;&nbsp;Claims-Made</p>
+      <h2 id="cmDrawerTitle">Claims-Made policy (not Occurrence)</h2>
+      <p>This quote is for a claims-made policy. Coverage is triggered when a claim is first made against the insured during the policy period, and the injury or damage must have occurred on or after the retroactive date shown on the declarations<sup class="cite">[1][9][10]</sup>. An Extended Reporting Period (ERP), where the policy provides one, is a set time after the policy ends during which a claim can be made as if it had been made during the policy period<sup class="cite">[6]</sup>.</p>
+      <p>Claims-made and occurrence policies use different coverage triggers<sup class="cite">[2][3]</sup>. The quote and policy form show the terms that apply.</p>
+      <p class="drawer-links"><a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a></p>
+    </aside>
+
+    <!-- Rivetr acknowledgement popup (opened by Rivetr's SELECT) -->
+    <div class="agree-backdrop" id="agreeModal" hidden>
+      <div class="agree-modal" role="dialog" aria-modal="true" aria-labelledby="agreeTitle">
+        <button type="button" class="agree-close" aria-label="Close" data-close>×</button>
+        <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
+        <h2 id="agreeTitle">Before you continue</h2>
+        <div class="agree-body">
+          <p>This quote is for a <strong>claims-made</strong> General Liability policy, not occurrence. Coverage is triggered by a claim first made against the insured during the policy period (and reported, where the form requires), for injury or damage occurring on or after the retroactive date shown on the quote<sup class="cite">[1][10]</sup>.</p>
+          <p>Coverage depends on the policy being in force when the claim is made, or on an Extended Reporting Period if one applies<sup class="cite">[6][9]</sup>. Renewal with the same carrier keeps the original retroactive date. A coverage gap exists when a claims-made policy is canceled, non-renewed, has its retroactive date advanced, or is replaced with an occurrence policy<sup class="cite">[9]</sup>. The quote and policy form state the retroactive date and any ERP.</p>
+          <p>Terms, conditions and pricing are subject to underwriting review. The full quote and policy form contain the complete terms.</p>
+        </div>
+        <label class="check agree-check"><input type="checkbox" id="agreeBox"><span class="box">✔</span><span>I acknowledge that this quote is for a claims-made policy, not an occurrence policy.</span></label>
+        <div class="agree-actions">
+          <button type="button" class="btn btn-back" data-close>CANCEL</button>
+          <button type="button" class="btn btn-next" id="agreeContinue" disabled>CONTINUE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <section class="screen padded" data-screen="thanks" data-stage="done" data-progress="100" hidden>
+      <div class="thanks">
+        <h1>Thank you!</h1>
+        <p>We received your GL application <strong>QMGL0416403</strong>, and it is under review.</p>
+        <p>If you have any questions, feel free to call us at <a href="tel:+18776496682">877.649.6682</a> or chat with us at <a href="https://my.btisinc.com" target="_blank" rel="noopener">my.btisinc.com</a></p>
+        <a class="btn-return" href="index.html">return to marketplace</a>
+        <p class="email-note"><a href="email-mockup.html">View email here</a> – will not display in UI</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Claims-Made Coverage 101 guide (opened by "Learn more" in the claims-made panel) -->
+  <div class="learn-backdrop" id="learnModal" hidden>
+    <div class="learn-modal" role="dialog" aria-modal="true" aria-labelledby="learnTitle">
+      <div class="learn-toolbar">
+        <button type="button" class="btn btn-next learn-action" id="learnPrint">Print</button>
+        <button type="button" class="learn-close" aria-label="Close" data-close-learn>×</button>
+      </div>
+      <article class="learn-doc">
+        <h1 id="learnTitle">Claims-Made Coverage 101</h1>
+        <p><strong>What triggers coverage differs.</strong> Under an occurrence policy, injury or damage taking place during the policy period is the trigger. Under a claims-made policy, the making of a claim is the trigger<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup>.</p>
+
+        <h2>Key Terms</h2>
+        <ul>
+          <li><strong>Occurrence policy (<span class="form-code">CG 00 01</span>):</strong> Covers claims arising out of injury or damage that took place during the policy period, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+          <li><strong>Claims-made policy (<span class="form-code">CG 00 02</span>):</strong> Coverage is triggered when a claim is made against the insured during the policy period. In a claims-made CGL, the injury or damage must also have occurred after the retroactive date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-10">[10]</a></sup>. Some claims-made forms also require the claim to be reported to the insurer within a specified period<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Retroactive (retro) date:</strong> A provision in many, though not all, claims-made policies that removes coverage for events before a specified date, even if the claim is first made during the policy period<sup class="cite"><a href="#src-5">[5]</a></sup>. In the claims-made CGL, industry commentary explains the date relates to when the bodily injury or property damage occurred, not to the earlier act that led to it<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>Extended Reporting Period (ERP):</strong> A designated period after a claims-made policy has expired in which a claim may be made and coverage triggered as if the claim had been made during the policy period<sup class="cite"><a href="#src-6">[6]</a></sup>. It generally applies to claims first made during the ERP for injury or damage that occurred before the policy expired<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Tail coverage:</strong> Tail coverage is a claims-made feature that lets the insured report claims made after a policy has expired or been canceled, for wrongful acts during that policy, for additional premium<sup class="cite"><a href="#src-7">[7]</a></sup>. An ERP is sometimes called a “tail”<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+        </ul>
+
+        <h2>Timing and Continuity</h2>
+        <ul>
+          <li><strong>Which policy responds.</strong> Under occurrence, the policy in force when the injury occurred responds, even if the claim arrives years later. Under claims-made, the policy in force when the claim is first made responds<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Gaps</strong> A coverage gap is when a claims-made policy is canceled or non-renewed, when the retroactive date is advanced, or when the policy is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>ERPs in the standard ISO claims-made CGL (illustration only).</strong> Industry commentary describes a basic ERP that applies automatically at no added charge in those situations, and an optional supplemental ERP elected in writing within 60 days after the policy ends for additional premium<sup class="cite"><a href="#src-8">[8]</a><a href="#src-9">[9]</a></sup>. Whether and how an ERP applies to this policy is stated in the quote and policy form.</li>
+        </ul>
+
+        <h2>Occurrence vs. Claims-Made</h2>
+        <div class="learn-table-wrap">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col"><span class="form-code">CG 00 01</span> · Occurrence</th><th scope="col"><span class="form-code">CG 00 02</span> · Claims-Made</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">What triggers coverage</th><td>Injury or damage occurs during the policy period<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup></td><td>A claim is first made against the insured during the policy period (and reported, where the form requires); injury or damage must be on or after the retro date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-4">[4]</a><a href="#src-10">[10]</a></sup></td></tr>
+              <tr><th scope="row">Claim made after the policy ends</th><td>The policy in force when the injury occurred responds, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a><a href="#src-10">[10]</a></sup></td><td>Generally not covered after the policy has ended, unless an ERP applies<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
+              <tr><th scope="row">Retro date</th><td>Described in industry commentary as a claims-made provision<sup class="cite"><a href="#src-5">[5]</a></sup></td><td>Removes coverage for events before the specified date<sup class="cite"><a href="#src-5">[5]</a></sup></td></tr>
+              <tr><th scope="row">ERP / tail</th><td>—</td><td>ERP and tail provisions apply to claims-made policies<sup class="cite"><a href="#src-6">[6]</a><a href="#src-7">[7]</a></sup></td></tr>
+              <tr><th scope="row">Cancellation, non-renewal and replacement</th><td>Each policy responds to injury or damage in its own period<sup class="cite"><a href="#src-3">[3]</a></sup></td><td>A gap can result if the policy is canceled, non-renewed, has its retro date advanced, or is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Where these terms appear</h2>
+        <ul>
+          <li>The retroactive date is shown on the policy declarations page<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li>ERP availability, length and cost, and any reporting requirements, are stated in the quote and policy form.</li>
+        </ul>
+
+        <p class="learn-disclaimer">This summary is educational. It does not recommend a coverage form for any insured; that decision is between the agent and the client.</p>
+
+        <div class="learn-sources-block">
+        <h2 id="learnSources">Sources</h2>
+        <p class="learn-sources-note">Content is paraphrased, not reproduced. All sources accessed December 10, 2026.</p>
+        <ol class="learn-sources">
+          <li id="src-1">IRMI. "claims-made policy." IRMI Insurance Definitions. International Risk Management Institute. <a href="https://www.irmi.com/term/insurance-definitions/claims-made-policy" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/claims-made-policy</a></li>
+          <li id="src-2">IRMI. "claims-made coverage trigger." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/claims-made-coverage-trigger" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/claims-made-coverage-trigger</a></li>
+          <li id="src-3">IRMI. "occurrence policy." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/occurrence-policy" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/occurrence-policy</a></li>
+          <li id="src-4">IRMI. "coverage trigger." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/coverage-trigger" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/coverage-trigger</a></li>
+          <li id="src-5">IRMI. "retroactive date." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/retroactive-date" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/retroactive-date</a></li>
+          <li id="src-6">IRMI. "extended reporting period (ERP)." IRMI Glossary. <a href="https://irmi.com/glossary?ancestors=x167491&amp;page=20" target="_blank" rel="noopener">https://irmi.com/glossary?ancestors=x167491&amp;page=20</a></li>
+          <li id="src-7">IRMI. "tail coverage." IRMI Insurance Definitions. <a href="https://www.irmi.com/term/insurance-definitions/tail-coverage" target="_blank" rel="noopener">https://www.irmi.com/term/insurance-definitions/tail-coverage</a></li>
+          <li id="src-8">IRMI. "basic extended reporting period (BERP)." IRMI Glossary. <a href="https://www.irmi.com/glossary?page=3" target="_blank" rel="noopener">https://www.irmi.com/glossary?page=3</a></li>
+          <li id="src-9">Stanovich, Craig. "The Claims-Made CGL Policy." IRMI Expert Commentary, November 1, 2012. <a href="https://www.irmi.com/articles/expert-commentary/the-claims-made-cgl-policy" target="_blank" rel="noopener">https://www.irmi.com/articles/expert-commentary/the-claims-made-cgl-policy</a></li>
+          <li id="src-10">Stanovich, Craig. "Claims-Made Policies—Timing Is Everything." IRMI Expert Commentary, November 17, 2023. <a href="https://www.irmi.com/articles/expert-commentary/claims-made-policies-timing-is-everything" target="_blank" rel="noopener">https://www.irmi.com/articles/expert-commentary/claims-made-policies-timing-is-everything</a></li>
+        </ol>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+  // Citation rollover: hovering (or focusing) a citation number shows the source name from the Sources list
+  (function () {
+    var names = {};
+    document.querySelectorAll('ol.learn-sources li[id^="src-"]').forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.querySelectorAll('a').forEach(function (a) { a.remove(); });
+      names[li.id.slice(4)] = c.textContent.replace(/\s+/g, ' ').trim();
+    });
+    document.querySelectorAll('sup.cite').forEach(function (sup) {
+      if (sup.querySelector('a')) {
+        sup.querySelectorAll('a').forEach(function (a) {
+          a.classList.add('cite-n'); a.dataset.src = a.getAttribute('href').replace('#src-', '');
+        });
+      } else {
+        sup.innerHTML = sup.textContent.replace(/\[(\d+)\]/g, '<span class="cite-n" tabindex="0" data-src="$1">[$1]</span>');
+      }
+    });
+    var tip = document.createElement('div');
+    tip.className = 'cite-tip'; tip.setAttribute('role', 'tooltip'); tip.id = 'citeTip';
+    document.body.appendChild(tip);
+    function showTip(el) {
+      var n = el.dataset.src; if (!names[n]) return;
+      tip.innerHTML = '<b>[' + n + ']</b>'; tip.appendChild(document.createTextNode(names[n]));
+      el.setAttribute('aria-describedby', 'citeTip');
+      tip.classList.add('show');
+      var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      var top = r.top - h - 8; if (top < 8) top = r.bottom + 8;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    }
+    function hideTip(el) { tip.classList.remove('show'); if (el) el.removeAttribute('aria-describedby'); }
+    document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('.cite-n'); if (el) showTip(el); });
+    document.addEventListener('mouseout', function (e) { var el = e.target.closest && e.target.closest('.cite-n'); if (el) hideTip(el); });
+    document.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('cite-n')) showTip(e.target); });
+    document.addEventListener('focusout', function (e) { if (e.target.classList && e.target.classList.contains('cite-n')) hideTip(e.target); });
+    document.addEventListener('scroll', function () { hideTip(); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  })();
+  </script>
+  <script>
+  // Citation display options: 01 shows citation numbers everywhere; 02 hides them and the Sources section in Learn more
+  (function () {
+    var btns = document.querySelectorAll('.cite-opt');
+    function setCites(mode) {
+      document.body.classList.toggle('cites-guide-only', mode !== 'all');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cites === mode)); });
+      try { localStorage.setItem('citeMode', mode); } catch (e) {}
+    }
+    var saved = 'guide';
+    try { saved = localStorage.getItem('citeMode') || 'guide'; } catch (e) {}
+    setCites(saved);
+    btns.forEach(function (b) { b.addEventListener('click', function () { setCites(b.dataset.cites); }); });
+  })();
+  </script>
+  <script>
+    function selectCard(card) {
+      document.querySelectorAll('.card').forEach((c) => c.classList.remove('selected'));
+      card.classList.add('selected');
+      setTimeout(() => go('thanks'), 350);
+    }
+    document.querySelectorAll('.select-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.card');
+        // Rivetr (claims-made) asks the agent to acknowledge terms before continuing
+        if (card.dataset.carrier === 'riveter') openAgree(card, btn);
+        else selectCard(card);
+      });
+    });
+
+    // Claims-made slide-in panel
+    const drawer = document.getElementById('cmDrawer');
+    let drawerOpener = null;
+    function openDrawer(opener) {
+      drawerOpener = opener;
+      document.body.classList.add('drawer-open');
+      document.querySelectorAll('[data-open-drawer]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
+      drawer.querySelector('.drawer-close').focus();
+    }
+    function closeDrawer() {
+      if (!document.body.classList.contains('drawer-open')) return;
+      document.body.classList.remove('drawer-open');
+      document.querySelectorAll('[data-open-drawer]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      if (drawerOpener) drawerOpener.focus();
+    }
+    document.querySelectorAll('[data-open-drawer]').forEach((b) => b.addEventListener('click', () => openDrawer(b)));
+    document.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', closeDrawer));
+    // "Learn more" opens the Claims-Made Coverage 101 guide in a popup
+    const learnModal = document.getElementById('learnModal');
+    let learnOpener = null;
+    function openLearn(opener) {
+      learnOpener = opener;
+      learnModal.hidden = false;
+      learnModal.querySelector('.learn-close').focus();
+    }
+    function closeLearn() {
+      learnModal.hidden = true;
+      if (learnOpener) learnOpener.focus();
+    }
+    drawer.querySelector('[data-learn-more]').addEventListener('click', (e) => { e.preventDefault(); openLearn(e.currentTarget); });
+    learnModal.querySelectorAll('[data-close-learn]').forEach((el) => el.addEventListener('click', closeLearn));
+    learnModal.addEventListener('click', (e) => { if (e.target === learnModal) closeLearn(); });
+    // Esc closes the guide first, leaving the slide-in panel open underneath
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !learnModal.hidden) { e.stopImmediatePropagation(); closeLearn(); }
+    }, true);
+    // Print only the guide
+    document.getElementById('learnPrint').addEventListener('click', () => {
+      document.body.classList.add('print-learn');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-learn'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+    // Rivetr acknowledgement popup
+    const agreeModal = document.getElementById('agreeModal');
+    const agreeBox = document.getElementById('agreeBox');
+    const agreeContinue = document.getElementById('agreeContinue');
+    let agreeCard = null, agreeReturnFocus = null;
+    function openAgree(card, opener) {
+      agreeCard = card; agreeReturnFocus = opener;
+      agreeBox.checked = false; agreeContinue.disabled = true;
+      agreeModal.hidden = false;
+      agreeBox.focus();
+    }
+    function closeAgree() {
+      agreeModal.hidden = true;
+      if (agreeReturnFocus) agreeReturnFocus.focus();
+    }
+    agreeBox.addEventListener('change', () => { agreeContinue.disabled = !agreeBox.checked; });
+    agreeContinue.addEventListener('click', () => { agreeModal.hidden = true; selectCard(agreeCard); });
+    agreeModal.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeAgree));
+    agreeModal.addEventListener('click', (e) => { if (e.target === agreeModal) closeAgree(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !agreeModal.hidden) closeAgree(); });
+
+    // Screen flow: applicant -> business -> operations -> quote -> thanks, kept in the URL hash
+    const screens = [...document.querySelectorAll('.screen')];
+    const names = screens.map((s) => s.dataset.screen);
+    function show(name) {
+      const screen = screens.find((s) => s.dataset.screen === name) || screens[0];
+      screens.forEach((s) => { s.hidden = s !== screen; });
+      document.body.classList.toggle('on-thanks', screen.dataset.screen === 'thanks');
+      document.body.classList.toggle('on-quote', screen.dataset.screen === 'quote');
+      document.getElementById('progressFill').style.width = screen.dataset.progress + '%';
+      document.getElementById('progressPct').textContent = screen.dataset.progress + '%';
+      document.querySelectorAll('.steps li').forEach((li) => li.classList.toggle('current', li.dataset.stage === screen.dataset.stage));
+      window.scrollTo(0, 0);
+    }
+    function go(name) { if (location.hash !== '#' + name) location.hash = name; else show(name); }
+    window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+    show(names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'applicant');
+
+    document.querySelectorAll('form[data-next]').forEach((form) => {
+      form.addEventListener('submit', (e) => { e.preventDefault(); if (form.reportValidity()) go(form.dataset.next); });
+    });
+    document.querySelectorAll('[data-go]').forEach((btn) => btn.addEventListener('click', () => go(btn.dataset.go)));
+
+    // Legal business name follows the applicant's name
+    const syncLegal = () => {
+      document.getElementById('legal').value = [first, middle, last].map((el) => el.value.trim()).filter(Boolean).join(' ');
+    };
+    const [first, middle, last] = ['first', 'middle', 'last'].map((id) => document.getElementById(id));
+    [first, middle, last].forEach((el) => el.addEventListener('input', syncLegal));
+    syncLegal();
+
+    // Classification rows: up to 4, percentages total to 100
+    const CLASS_CODES = [
+      'Carpentry Residential (Remodeling - Residential) [91340]',
+      'Carpentry - Interior Trim [91341]',
+      'Drywall Installation [92338]',
+      'Painting - Interior [98305]',
+      'Flooring Installation [94569]',
+      'Tile and Stone Work [99746]',
+    ];
+    const classRows = document.getElementById('classRows');
+    function addClassRow(code, pct) {
+      const row = document.createElement('div');
+      row.className = 'class-row';
+      row.style.marginTop = classRows.children.length ? '18px' : '0';
+      const idx = classRows.children.length + 1;
+      row.innerHTML = `
+        <div class="field"><label for="class${idx}">Class Code<span class="req">*</span></label>
+          <select id="class${idx}" required>${CLASS_CODES.map((c) => `<option${c === code ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div class="field pct"><label for="pct${idx}">Percentage<span class="req">*</span></label>
+          <input id="pct${idx}" type="number" min="0" max="100" required value="${pct}"></div>
+        <button class="icon-btn" type="button" aria-label="Add a classification">+</button>`;
+      row.querySelector('input').addEventListener('input', syncTotal);
+      row.querySelector('.icon-btn').addEventListener('click', () => addClassRow(CLASS_CODES[classRows.children.length], 0));
+      classRows.appendChild(row);
+      // Only the last row shows "+", and only while fewer than 4 rows exist
+      [...classRows.children].forEach((r, i, all) => { r.querySelector('.icon-btn').disabled = i !== all.length - 1 || all.length >= 4; });
+      syncTotal();
+    }
+    function syncTotal() {
+      const total = [...classRows.querySelectorAll('input')].reduce((sum, el) => sum + (Number(el.value) || 0), 0);
+      document.getElementById('pctTotal').value = total;
+      const inputs = classRows.querySelectorAll('input');
+      inputs.forEach((el) => el.setCustomValidity(''));
+      if (total !== 100) inputs[inputs.length - 1].setCustomValidity('Percentages must add up to 100%.');
+    }
+    addClassRow(CLASS_CODES[0], 100);
+
+    // # of employees is only editable once there is payroll
+    const payroll = document.getElementById('payroll');
+    const employees = document.getElementById('employees');
+    const syncEmployees = () => {
+      const hasPayroll = Number(payroll.value.replace(/[^0-9.]/g, '')) > 0;
+      employees.disabled = !hasPayroll;
+      employees.required = hasPayroll;
+      document.getElementById('employeesField').classList.toggle('disabled', !hasPayroll);
+      if (!hasPayroll) employees.value = 0;
+    };
+    payroll.addEventListener('input', syncEmployees);
+    syncEmployees();
+
+    // Yes/No switches
+    document.querySelectorAll('.switch input').forEach((input) => {
+      const text = input.parentElement.querySelector('.switch-text');
+      input.addEventListener('change', () => { text.textContent = input.checked ? 'Yes' : 'No'; });
+    });
+
+    // Compare Carriers shows or hides each card's coverage checklist
+    const compare = document.getElementById('compare');
+    const syncCompare = () => document.body.classList.toggle('hide-compare', !compare.checked);
+    compare.addEventListener('change', syncCompare);
+    syncCompare();
+  </script>
+</body>
+</html>
