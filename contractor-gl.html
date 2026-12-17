@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contractor General Liability</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@600&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
@@ -253,13 +253,21 @@
   .quote-line .wordmark.veta { letter-spacing: 5px; }
   /* group boxes: outlined in their colour, title bar across the very top (like the price page groups) */
   .qp-group { display: grid; gap: 12px; padding-top: 0; border: 2px solid; border-right: 0; overflow: hidden; } /* open on the right, where the box meets the page edge */
-  .qp-group.claims { border-color: #8a8f9c; }
+  .qp-group.claims { border-color: #a3a7b0; }
   .qp-group.occurrence { border-color: #83caa9; } /* btis Marketplace teal */
+  /* ISO form code before the policy type in each group label: Inter for clearer letters and numbers */
+  .form-no { font-family: 'Inter', 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.5px; white-space: pre; }
+  /* ISO form codes in running text (slide-in panel, Learn more): Inter, like the group labels */
+  .form-code { font-family: 'Inter', 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+  .drawer .form-tag {
+    display: inline-block; margin: 14px 0 0; padding: 4px 10px; border-radius: 4px;
+    background: #a3a7b0; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  }
   .qp-label {
     margin: 0 -24px 4px -28px; padding: 4px 24px 4px 28px; text-align: center;
     font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #ffffff;
   }
-  .qp-group.claims .qp-label { background: #8a8f9c; }
+  .qp-group.claims .qp-label { background: #a3a7b0; }
   .qp-group.occurrence .qp-label { background: #83caa9; }
   .qp-rows { display: grid; gap: 18px; }
   .carrier-with-tip { display: inline-flex; align-items: center; gap: 8px; position: relative; }
@@ -430,7 +438,7 @@
     .flow-layout { grid-template-columns: minmax(0, 1fr); }
     .progress-panel { max-width: 420px; }
     .panel-head, .qp-group { border-radius: 6px; }
-    .qp-group.claims { border-right: 2px solid #8a8f9c; }
+    .qp-group.claims { border-right: 2px solid #a3a7b0; }
     .qp-group.occurrence { border-right: 2px solid #83caa9; }
   }
   @media (max-width: 600px) {
@@ -526,7 +534,7 @@
             <h2>Quote in Progress…</h2>
           </div>
           <div class="qp-group occurrence">
-            <div class="qp-label">Occurrence</div>
+            <div class="qp-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
             <div class="qp-rows">
               <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
               <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
@@ -534,7 +542,7 @@
             </div>
           </div>
           <div class="qp-group claims">
-            <div class="qp-label">Claims-Made</div>
+            <div class="qp-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
             <div class="qp-rows">
               <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
             </div>
@@ -578,7 +586,7 @@
             <h2>Quote in Progress…</h2>
           </div>
           <div class="qp-group occurrence">
-            <div class="qp-label">Occurrence</div>
+            <div class="qp-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
             <div class="qp-rows">
               <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
               <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
@@ -586,7 +594,7 @@
             </div>
           </div>
           <div class="qp-group claims">
-            <div class="qp-label">Claims-Made</div>
+            <div class="qp-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
             <div class="qp-rows">
               <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
             </div>
@@ -622,7 +630,7 @@
             <h2>Quote in Progress…</h2>
           </div>
           <div class="qp-group occurrence">
-            <div class="qp-label">Occurrence</div>
+            <div class="qp-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
             <div class="qp-rows">
               <div class="quote-line"><span class="wordmark best">best choice</span><span class="amount">$842</span></div>
               <div class="quote-line"><span class="wordmark veta">VETA</span><span class="amount">$1,241</span></div>
@@ -630,7 +638,7 @@
             </div>
           </div>
           <div class="qp-group claims">
-            <div class="qp-label">Claims-Made</div>
+            <div class="qp-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
             <div class="qp-rows">
               <div class="quote-line"><span class="carrier-with-tip"><img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="80" height="35"><button type="button" class="info-tip" aria-label="About Rivetr's claims-made policy" aria-controls="cmDrawer" aria-expanded="false" data-open-drawer>i</button></span><span class="amount">$799</span></div>
             </div>
@@ -645,7 +653,7 @@
     <div class="quote-wrap">
     <div class="quotes">
       <div class="card-group occurrence">
-        <div class="group-label">Occurrence</div>
+        <div class="group-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
         <div class="group-cards">
       <section class="card">
         <div class="card-logo"><span class="wordmark best">best choice</span></div>
@@ -700,7 +708,7 @@
         </div>
       </div>
       <div class="card-group claims">
-        <div class="group-label">Claims-Made</div>
+        <div class="group-label"><span class="form-no">CG 00 02&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Claims-Made</span></div>
         <div class="group-cards">
       <!-- Placeholder carrier: replace name, price and features when available -->
       <section class="card" data-carrier="riveter">
@@ -741,6 +749,7 @@
     <aside class="drawer" id="cmDrawer" role="complementary" aria-labelledby="cmDrawerTitle">
       <button type="button" class="drawer-close" aria-label="Close" data-close-drawer>×</button>
       <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
+      <p class="form-tag"><span class="form-code">CG 00 02</span>&nbsp;&nbsp;·&nbsp;&nbsp;Claims-Made</p>
       <h2 id="cmDrawerTitle">Claims-Made policy (not Occurrence)</h2>
       <p>This quote is for a claims-made policy. Coverage is triggered when a claim is first made against the insured during the policy period, and the injury or damage must have occurred on or after the retroactive date shown on the declarations<sup class="cite">[1][9][10]</sup>. An Extended Reporting Period (ERP), where the policy provides one, is a set time after the policy ends during which a claim can be made as if it had been made during the policy period<sup class="cite">[6]</sup>.</p>
       <p>Claims-made and occurrence policies use different coverage triggers<sup class="cite">[2][3]</sup>. The quote and policy form show the terms that apply.</p>
@@ -791,8 +800,8 @@
 
         <h2>Key Terms</h2>
         <ul>
-          <li><strong>Occurrence policy:</strong> Covers claims arising out of injury or damage that took place during the policy period, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
-          <li><strong>Claims-made policy:</strong> Coverage is triggered when a claim is made against the insured during the policy period. In a claims-made CGL, the injury or damage must also have occurred after the retroactive date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-10">[10]</a></sup>. Some claims-made forms also require the claim to be reported to the insurer within a specified period<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Occurrence policy (<span class="form-code">CG 00 01</span>):</strong> Covers claims arising out of injury or damage that took place during the policy period, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+          <li><strong>Claims-made policy (<span class="form-code">CG 00 02</span>):</strong> Coverage is triggered when a claim is made against the insured during the policy period. In a claims-made CGL, the injury or damage must also have occurred after the retroactive date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-10">[10]</a></sup>. Some claims-made forms also require the claim to be reported to the insurer within a specified period<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
           <li><strong>Retroactive (retro) date:</strong> A provision in many, though not all, claims-made policies that removes coverage for events before a specified date, even if the claim is first made during the policy period<sup class="cite"><a href="#src-5">[5]</a></sup>. In the claims-made CGL, industry commentary explains the date relates to when the bodily injury or property damage occurred, not to the earlier act that led to it<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
           <li><strong>Extended Reporting Period (ERP):</strong> A designated period after a claims-made policy has expired in which a claim may be made and coverage triggered as if the claim had been made during the policy period<sup class="cite"><a href="#src-6">[6]</a></sup>. It generally applies to claims first made during the ERP for injury or damage that occurred before the policy expired<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
           <li><strong>Tail coverage:</strong> Tail coverage is a claims-made feature that lets the insured report claims made after a policy has expired or been canceled, for wrongful acts during that policy, for additional premium<sup class="cite"><a href="#src-7">[7]</a></sup>. An ERP is sometimes called a “tail”<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
@@ -808,7 +817,7 @@
         <h2>Occurrence vs. Claims-Made</h2>
         <div class="learn-table-wrap">
           <table>
-            <thead><tr><th scope="col"></th><th scope="col">Occurrence</th><th scope="col">Claims-Made</th></tr></thead>
+            <thead><tr><th scope="col"></th><th scope="col"><span class="form-code">CG 00 01</span> · Occurrence</th><th scope="col"><span class="form-code">CG 00 02</span> · Claims-Made</th></tr></thead>
             <tbody>
               <tr><th scope="row">What triggers coverage</th><td>Injury or damage occurs during the policy period<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup></td><td>A claim is first made against the insured during the policy period (and reported, where the form requires); injury or damage must be on or after the retro date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-4">[4]</a><a href="#src-10">[10]</a></sup></td></tr>
               <tr><th scope="row">Claim made after the policy ends</th><td>The policy in force when the injury occurred responds, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a><a href="#src-10">[10]</a></sup></td><td>Generally not covered after the policy has ended, unless an ERP applies<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
