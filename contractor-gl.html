@@ -54,6 +54,17 @@
   .cite-opt:hover { background: rgba(255,255,255,0.15); }
   .cite-opt[aria-pressed="true"] { background: #ffffff; color: #26265a; border-color: #ffffff; font-weight: 600; }
   .cite-opt:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
+  /* Menu button: only shown when the sidebar is collapsed (see the 1200px rule) */
+  .nav-toggle {
+    display: none; position: absolute; top: 18px; left: 10px; z-index: 2;
+    width: 36px; height: 36px; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.7); border-radius: 6px; background: rgba(255,255,255,0.2);
+    color: #26265a; font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .sidebar > .nav-toggle { position: absolute; }
+  .nav-toggle:hover { background: rgba(255,255,255,0.35); }
+  .nav-toggle:focus-visible { outline: 2px solid #26265a; outline-offset: 2px; }
+  body.nav-open .nav-toggle { left: auto; right: 12px; }
   .back-link {
     position: absolute; top: 32px; left: 36px;
     font-size: 12px; font-weight: 600; color: #3f5a46; text-decoration: none;
@@ -83,7 +94,15 @@
   .brand img { width: 118px; height: auto; }
 
   .quote-wrap { width: fit-content; max-width: 100%; }
-  .quotes { display: flex; gap: 14px; align-items: stretch; justify-content: flex-start; flex-wrap: wrap; }
+  /* Occurrence and Claims-Made stay side by side; when space runs out the carriers wrap inside their own group */
+  .quotes { display: flex; gap: 14px; align-items: stretch; justify-content: flex-start; flex-wrap: nowrap; }
+  .card-group.occurrence { flex: 1 1 auto; min-width: 0; max-width: max-content; }
+  .card-group.claims { flex: 0 0 auto; }
+  .card-group .card { flex: 1 1 186px; width: auto; min-width: 186px; max-width: 240px; }
+  .card-group.occurrence .group-cards { gap: 12px; }
+  .card-group.claims .card { flex: 0 0 222px; align-self: flex-start; }
+  /* The two groups never stack; if even one carrier per group can't fit, the quote area scrolls sideways */
+  .quote-wrap { overflow-x: auto; }
   .card-group {
     display: flex; flex-direction: column; gap: 10px;
     border: 2px solid #7cc49a; border-radius: 10px; padding: 0 10px 12px;
@@ -109,7 +128,7 @@
     transition: box-shadow .15s ease, border-color .15s ease;
   }
   .card.selected { border-color: #7cc49a; box-shadow: 0 0 0 2px #7cc49a, 0 2px 8px rgba(0,0,0,0.08); }
-  .card-logo { height: 110px; display: flex; align-items: flex-end; padding: 0 4px 22px; position: relative; }
+  .card-logo { height: 80px; display: flex; align-items: flex-end; padding: 0 4px 18px; position: relative; }
   .wordmark { font-size: 26px; line-height: 1; color: #2c2c62; }
   .wordmark.best { font-weight: 400; }
   .wordmark.veta { font-weight: 400; letter-spacing: 8px; color: #3a3a4a; }
@@ -159,13 +178,9 @@
   }
   .policy-note strong { display: block; font-size: 11.5px; margin-bottom: 3px; color: #3f330c; }
 
-  .compare { align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 128px; font-size: 12px; color: #444; cursor: pointer; user-select: none; }
-  .compare .compare-text { max-width: 64px; text-align: center; line-height: 1.3; }
-  /* Not enough room beside the boxes: show Compare Carriers above them instead of dropping underneath */
-  @media (max-width: 1439px) {
-    .compare { order: -1; flex: 0 0 100%; flex-direction: row; margin-top: 0; }
-    .compare .compare-text { max-width: none; }
-  }
+  /* Compare Carriers always sits above the carrier boxes */
+  .compare { margin-bottom: 14px; align-self: flex-start; display: flex; flex-direction: row; align-items: center; gap: 6px; font-size: 12px; color: #444; cursor: pointer; user-select: none; }
+  .compare .compare-text { line-height: 1.3; }
   .compare input { position: absolute; opacity: 0; pointer-events: none; }
   .compare .tick {
     width: 30px; height: 30px; border-radius: 50%; background: #e9f1ea;
@@ -259,6 +274,8 @@
   .form-no { font-family: 'Inter', 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.5px; white-space: pre; }
   /* ISO form codes in running text (slide-in panel, Learn more): Inter, like the group labels */
   .form-code { font-family: 'Inter', 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+  .form-code-plain { font-family: inherit; font-weight: 400; letter-spacing: 0; }
+  strong .form-code-plain { font-weight: inherit; }
   .drawer .form-tag {
     display: inline-block; margin: 14px 0 0; padding: 4px 10px; border-radius: 4px;
     background: #a3a7b0; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
@@ -434,7 +451,12 @@
   .thanks p.email-note { font-size: 13px; color: #6a6a8a; margin: 18px 0 0; line-height: 1.5; }
   .btn-return:hover { text-decoration: none !important; filter: brightness(1.04); }
 
+  /* Tablets: keep Quote in Progress beside the form, a little narrower */
   @media (max-width: 1100px) {
+    .flow-layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; }
+  }
+  /* Very narrow screens only: Quote in Progress moves under the form */
+  @media (max-width: 700px) {
     .flow-layout { grid-template-columns: minmax(0, 1fr); }
     .progress-panel { max-width: 420px; }
     .panel-head, .qp-group { border-radius: 6px; }
@@ -459,17 +481,28 @@
   @media (min-width: 2300px) { body { zoom: 1.45; min-height: calc(100vh / 1.45); } }
   @media (min-width: 3200px) { body { zoom: 1.9; min-height: calc(100vh / 1.9); } }
 
+  /* Up to 1200px: the sidebar collapses to a thin rail with a menu button; the menu opens over the page */
+  @media (max-width: 1200px) {
+    body { padding-left: 56px; }
+    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 56px; padding: 0; z-index: 60; overflow: hidden auto; transition: width .2s ease, box-shadow .2s ease; }
+    body:not(.nav-open) .sidebar > :not(.nav-toggle), body:not(.nav-open) .sidebar::after { display: none; }
+    body.nav-open .sidebar { width: 260px; padding: 140px 28px 40px; box-shadow: 6px 0 24px rgba(0,0,0,0.18); }
+    body.nav-open .back-link { left: 28px; }
+    .nav-toggle { display: flex; }
+    .main { padding-left: 24px; padding-right: 0; }
+    .screen.padded { padding-right: 24px; }
+    .brand { right: 24px; }
+  }
   @media (max-width: 900px) {
-    body { flex-direction: column; }
-    .sidebar { width: 100%; padding: 60px 24px 24px; }
-    .sidebar::after { display: none; }
-    .main { padding: 150px 16px 40px; }
+    .main { padding-left: 16px; }
+    .screen.padded { padding-right: 16px; }
     .brand { right: 16px; }
   }
 </style>
 </head>
 <body>
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
+    <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show navigation">☰</button>
     <a class="back-link" href="index.html">← Back to marketplace</a>
     <div class="sub-label">Submission Number</div>
     <div class="sub-number">QMGL0416403</div>
@@ -651,6 +684,11 @@
     <!-- Step 4: Price Indication (100%) -->
     <section class="screen padded" data-screen="quote" data-stage="price" data-progress="100" hidden>
     <div class="quote-wrap">
+      <label class="compare">
+        <input type="checkbox" id="compare" checked>
+        <span class="tick">✔</span>
+        <span class="compare-text">Compare Carriers</span>
+      </label>
     <div class="quotes">
       <div class="card-group occurrence">
         <div class="group-label"><span class="form-no">CG 00 01&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>Occurrence</span></div>
@@ -734,11 +772,6 @@
         </div>
       </div>
 
-      <label class="compare">
-        <input type="checkbox" id="compare" checked>
-        <span class="tick">✔</span>
-        <span class="compare-text">Compare Carriers</span>
-      </label>
     </div>
       <div class="nav quote-nav"><button class="btn btn-back" type="button" data-go="operations">BACK</button><button class="btn btn-next" type="button" data-go="thanks">NEXT</button></div>
     </div>
@@ -750,9 +783,9 @@
       <button type="button" class="drawer-close" aria-label="Close" data-close-drawer>×</button>
       <img class="rivetr-logo" src="logos/rivetr.svg" alt="Rivetr Claims-Made" width="120" height="53">
       <p class="form-tag"><span class="form-code">CG 00 02</span>&nbsp;&nbsp;·&nbsp;&nbsp;Claims-Made</p>
-      <h2 id="cmDrawerTitle">Claims-Made policy (not Occurrence)</h2>
-      <p>This quote is for a claims-made policy. Coverage is triggered when a claim is first made against the insured during the policy period, and the injury or damage must have occurred on or after the retroactive date shown on the declarations<sup class="cite">[1][9][10]</sup>. An Extended Reporting Period (ERP), where the policy provides one, is a set time after the policy ends during which a claim can be made as if it had been made during the policy period<sup class="cite">[6]</sup>.</p>
-      <p>Claims-made and occurrence policies use different coverage triggers<sup class="cite">[2][3]</sup>. The quote and policy form show the terms that apply.</p>
+      <h2 id="cmDrawerTitle">Claims-Made policy (<span class="form-code">CG 00 02</span>), <span style="white-space:nowrap">not Occurrence (<span class="form-code">CG 00 01</span>)</span></h2>
+      <p>This quote is for a <span class="form-code form-code-plain">CG 00 02</span> claims-made policy. Coverage is triggered when a claim is first made against the insured during the policy period, and the injury or damage must have occurred on or after the retroactive date shown on the declarations<sup class="cite">[1][9][10]</sup>. An Extended Reporting Period (ERP), where the policy provides one, is a set time after the policy ends during which a claim can be made as if it had been made during the policy period<sup class="cite">[6]</sup>.</p>
+      <p>Claims-made (<span class="form-code form-code-plain">CG 00 02</span>) and occurrence (<span class="form-code form-code-plain">CG 00 01</span>) policies use different coverage triggers<sup class="cite">[2][3]</sup>. The quote and policy form show the terms that apply.</p>
       <p class="drawer-links"><a class="learn-more" href="#" data-learn-more aria-haspopup="dialog">Learn more</a></p>
     </aside>
 
@@ -767,7 +800,7 @@
           <p>Coverage depends on the policy being in force when the claim is made, or on an Extended Reporting Period if one applies<sup class="cite">[6][9]</sup>. Renewal with the same carrier keeps the original retroactive date. A coverage gap exists when a claims-made policy is canceled, non-renewed, has its retroactive date advanced, or is replaced with an occurrence policy<sup class="cite">[9]</sup>. The quote and policy form state the retroactive date and any ERP.</p>
           <p>Terms, conditions and pricing are subject to underwriting review. The full quote and policy form contain the complete terms.</p>
         </div>
-        <label class="check agree-check"><input type="checkbox" id="agreeBox"><span class="box">✔</span><span>I acknowledge that this quote is for a claims-made policy, not an occurrence policy.</span></label>
+        <label class="check agree-check"><input type="checkbox" id="agreeBox"><span class="box">✔</span><span>I acknowledge that this quote is for a <span class="form-code form-code-plain">CG 00 02</span> claims-made policy, not an occurrence policy.</span></label>
         <div class="agree-actions">
           <button type="button" class="btn btn-back" data-close>CANCEL</button>
           <button type="button" class="btn btn-next" id="agreeContinue" disabled>CONTINUE</button>
@@ -795,33 +828,33 @@
         <button type="button" class="learn-close" aria-label="Close" data-close-learn>×</button>
       </div>
       <article class="learn-doc">
-        <h1 id="learnTitle">Claims-Made Coverage 101</h1>
-        <p><strong>What triggers coverage differs.</strong> Under an occurrence policy, injury or damage taking place during the policy period is the trigger. Under a claims-made policy, the making of a claim is the trigger<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup>.</p>
+        <h1 id="learnTitle"><span class="form-code">CG 00 02</span> Claims-Made Coverage 101</h1>
+        <p><strong>What triggers coverage differs.</strong> Under an occurrence policy, injury or damage taking place during the policy period is the trigger. Under a <span class="form-code form-code-plain">CG 00 02</span> claims-made policy, the making of a claim is the trigger<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup>.</p>
 
         <h2>Key Terms</h2>
         <ul>
           <li><strong>Occurrence policy (<span class="form-code">CG 00 01</span>):</strong> Covers claims arising out of injury or damage that took place during the policy period, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
           <li><strong>Claims-made policy (<span class="form-code">CG 00 02</span>):</strong> Coverage is triggered when a claim is made against the insured during the policy period. In a claims-made CGL, the injury or damage must also have occurred after the retroactive date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-10">[10]</a></sup>. Some claims-made forms also require the claim to be reported to the insurer within a specified period<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
-          <li><strong>Retroactive (retro) date:</strong> A provision in many, though not all, claims-made policies that removes coverage for events before a specified date, even if the claim is first made during the policy period<sup class="cite"><a href="#src-5">[5]</a></sup>. In the claims-made CGL, industry commentary explains the date relates to when the bodily injury or property damage occurred, not to the earlier act that led to it<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
-          <li><strong>Extended Reporting Period (ERP):</strong> A designated period after a claims-made policy has expired in which a claim may be made and coverage triggered as if the claim had been made during the policy period<sup class="cite"><a href="#src-6">[6]</a></sup>. It generally applies to claims first made during the ERP for injury or damage that occurred before the policy expired<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
-          <li><strong>Tail coverage:</strong> Tail coverage is a claims-made feature that lets the insured report claims made after a policy has expired or been canceled, for wrongful acts during that policy, for additional premium<sup class="cite"><a href="#src-7">[7]</a></sup>. An ERP is sometimes called a “tail”<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>Retroactive (retro) date:</strong> A provision in many, though not all, <span class="form-code form-code-plain">CG 00 02</span> claims-made policies that removes coverage for events before a specified date, even if the claim is first made during the policy period<sup class="cite"><a href="#src-5">[5]</a></sup>. In the <span class="form-code form-code-plain">CG 00 02</span> claims-made CGL, industry commentary explains the date relates to when the bodily injury or property damage occurred, not to the earlier act that led to it<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>Extended Reporting Period (ERP):</strong> A designated period after a <span class="form-code form-code-plain">CG 00 02</span> claims-made policy has expired in which a claim may be made and coverage triggered as if the claim had been made during the policy period<sup class="cite"><a href="#src-6">[6]</a></sup>. It generally applies to claims first made during the ERP for injury or damage that occurred before the policy expired<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Tail coverage:</strong> Tail coverage is a <span class="form-code form-code-plain">CG 00 02</span> claims-made feature that lets the insured report claims made after a policy has expired or been canceled, for wrongful acts during that policy, for additional premium<sup class="cite"><a href="#src-7">[7]</a></sup>. An ERP is sometimes called a “tail”<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
         </ul>
 
         <h2>Timing and Continuity</h2>
         <ul>
-          <li><strong>Which policy responds.</strong> Under occurrence, the policy in force when the injury occurred responds, even if the claim arrives years later. Under claims-made, the policy in force when the claim is first made responds<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
-          <li><strong>Gaps</strong> A coverage gap is when a claims-made policy is canceled or non-renewed, when the retroactive date is advanced, or when the policy is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
-          <li><strong>ERPs in the standard ISO claims-made CGL (illustration only).</strong> Industry commentary describes a basic ERP that applies automatically at no added charge in those situations, and an optional supplemental ERP elected in writing within 60 days after the policy ends for additional premium<sup class="cite"><a href="#src-8">[8]</a><a href="#src-9">[9]</a></sup>. Whether and how an ERP applies to this policy is stated in the quote and policy form.</li>
+          <li><strong>Which policy responds.</strong> Under occurrence, the policy in force when the injury occurred responds, even if the claim arrives years later. Under <span class="form-code form-code-plain">CG 00 02</span> claims-made, the policy in force when the claim is first made responds<sup class="cite"><a href="#src-10">[10]</a></sup>.</li>
+          <li><strong>Gaps</strong> A coverage gap is when a <span class="form-code form-code-plain">CG 00 02</span> claims-made policy is canceled or non-renewed, when the retroactive date is advanced, or when the policy is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup>.</li>
+          <li><strong>ERPs in the standard ISO <span class="form-code form-code-plain">CG 00 02</span> claims-made CGL (illustration only).</strong> Industry commentary describes a basic ERP that applies automatically at no added charge in those situations, and an optional supplemental ERP elected in writing within 60 days after the policy ends for additional premium<sup class="cite"><a href="#src-8">[8]</a><a href="#src-9">[9]</a></sup>. Whether and how an ERP applies to this policy is stated in the quote and policy form.</li>
         </ul>
 
-        <h2>Occurrence vs. Claims-Made</h2>
+        <h2>Occurrence (<span class="form-code">CG 00 01</span>) vs. <span style="white-space:nowrap">Claims-Made (<span class="form-code">CG 00 02</span>)</span></h2>
         <div class="learn-table-wrap">
           <table>
             <thead><tr><th scope="col"></th><th scope="col"><span class="form-code">CG 00 01</span> · Occurrence</th><th scope="col"><span class="form-code">CG 00 02</span> · Claims-Made</th></tr></thead>
             <tbody>
               <tr><th scope="row">What triggers coverage</th><td>Injury or damage occurs during the policy period<sup class="cite"><a href="#src-3">[3]</a><a href="#src-4">[4]</a></sup></td><td>A claim is first made against the insured during the policy period (and reported, where the form requires); injury or damage must be on or after the retro date<sup class="cite"><a href="#src-1">[1]</a><a href="#src-4">[4]</a><a href="#src-10">[10]</a></sup></td></tr>
               <tr><th scope="row">Claim made after the policy ends</th><td>The policy in force when the injury occurred responds, regardless of when the claim is made<sup class="cite"><a href="#src-3">[3]</a><a href="#src-10">[10]</a></sup></td><td>Generally not covered after the policy has ended, unless an ERP applies<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
-              <tr><th scope="row">Retro date</th><td>Described in industry commentary as a claims-made provision<sup class="cite"><a href="#src-5">[5]</a></sup></td><td>Removes coverage for events before the specified date<sup class="cite"><a href="#src-5">[5]</a></sup></td></tr>
+              <tr><th scope="row">Retro date</th><td>Described in industry commentary as a <span class="form-code form-code-plain">CG 00 02</span> claims-made provision<sup class="cite"><a href="#src-5">[5]</a></sup></td><td>Removes coverage for events before the specified date<sup class="cite"><a href="#src-5">[5]</a></sup></td></tr>
               <tr><th scope="row">ERP / tail</th><td>—</td><td>ERP and tail provisions apply to claims-made policies<sup class="cite"><a href="#src-6">[6]</a><a href="#src-7">[7]</a></sup></td></tr>
               <tr><th scope="row">Cancellation, non-renewal and replacement</th><td>Each policy responds to injury or damage in its own period<sup class="cite"><a href="#src-3">[3]</a></sup></td><td>A gap can result if the policy is canceled, non-renewed, has its retro date advanced, or is replaced with an occurrence policy<sup class="cite"><a href="#src-9">[9]</a></sup></td></tr>
             </tbody>
@@ -1082,6 +1115,22 @@
     const syncCompare = () => document.body.classList.toggle('hide-compare', !compare.checked);
     compare.addEventListener('change', syncCompare);
     syncCompare();
+    // Collapsed sidebar (up to 1200px): the menu button opens it over the page; a click outside or Esc closes it
+    (() => {
+      const btn = document.querySelector('.nav-toggle');
+      const side = document.getElementById('sidebar');
+      const setOpen = (open) => {
+        document.body.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Hide navigation' : 'Show navigation');
+        btn.textContent = open ? '«' : '☰';
+      };
+      btn.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+      document.addEventListener('click', (e) => { if (document.body.classList.contains('nav-open') && !side.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setOpen(false); });
+      side.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      window.addEventListener('resize', () => { if (innerWidth > 1200) setOpen(false); });
+    })();
   </script>
 </body>
 </html>
